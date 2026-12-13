@@ -6,6 +6,18 @@ class ApplicationController < ActionController::Base
   stale_when_importmap_changes
 
   before_action :authenticate_user!
+  around_action :switch_locale
+
+  private
+
+  def switch_locale(&)
+    I18n.with_locale(resolved_locale, &)
+  end
+
+  def resolved_locale
+    locale = current_user&.app_locale || cookies.signed[:app_locale]
+    Language::SUPPORTED.include?(locale) ? locale : I18n.default_locale
+  end
 
   #  before_action :configure_permitted_parameters, if: :devise_controller?
   #

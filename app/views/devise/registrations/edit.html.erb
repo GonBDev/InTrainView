@@ -1,9 +1,9 @@
-<% content_for :title, "Account settings | InTrainView" %>
+<% content_for :title, t("auth.account.title") %>
 
 <section class="auth">
   <div class="auth-card">
-    <h1 class="auth-title">Account settings</h1>
-    <p class="auth-lead">Change your email or your password.</p>
+    <h1 class="auth-title"><%= t("nav.account") %></h1>
+    <p class="auth-lead"><%= t("auth.account.lead") %></p>
 
     <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
       <%= f.error_notification %>
@@ -11,26 +11,26 @@
       <%= f.input :email, required: true, autofocus: true, input_html: { autocomplete: "email" } %>
 
       <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-        <p class="auth-note">Waiting for confirmation of: <%= resource.unconfirmed_email %></p>
+        <p class="auth-note"><%= t("auth.account.waiting", email: resource.unconfirmed_email) %></p>
       <% end %>
 
-      <%= f.input :password, required: false, hint: "Leave it blank to keep your current password",
+      <%= f.input :password, required: false, hint: t("auth.account.password_hint"),
           input_html: { autocomplete: "new-password" } %>
       <%= f.input :password_confirmation, required: false, input_html: { autocomplete: "new-password" } %>
-      <%= f.input :current_password, required: true, hint: "We need it to confirm your changes",
+      <%= f.input :current_password, required: true, hint: t("auth.account.current_hint"),
           input_html: { autocomplete: "current-password" } %>
 
-      <%= f.button :submit, "Save changes", class: "btn btn-accent btn-lg w-100 mt-2" %>
+      <%= f.button :submit, t("common.save"), class: "btn btn-accent btn-lg w-100 mt-2" %>
     <% end %>
 
     <div class="danger-zone">
-      <h2>Delete my account</h2>
-      <p>This removes your account and all your trainings. You cannot undo it.</p>
-      <%= button_to "Delete my account", registration_path(resource_name),
+      <h2><%= t("auth.account.delete_title") %></h2>
+      <p><%= t("auth.account.delete_text") %></p>
+      <%= button_to t("auth.account.delete_button"), registration_path(resource_name),
           method: :delete, class: "btn btn-outline-danger",
-          form: { data: { turbo_confirm: "Delete your account for good?" } } %>
+          form: { data: { turbo_confirm: t("auth.account.delete_confirm"), confirm_danger: true } } %>
     </div>
 
-    <%= link_to "Back to my trainings", trainings_path, class: "auth-link" %>
+    <%= link_to t("auth.account.back"), trainings_path, class: "auth-link" %>
   </div>
 </section>

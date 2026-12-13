@@ -1,0 +1,116 @@
+ja:
+  language_name: 日本語
+  flash: { profile_saved: "プロフィールを保存しました。", training_created: "トレーニングを作成しました。", training_updated: "トレーニングを更新しました。", training_deleted: "トレーニングを削除しました。", practice_deleted: "練習を削除しました。", practice_completed: "練習が完了しました。", answer_before_finishing: 終了する前に少なくとも1問回答してください。, practice_already_complete: この練習はすでに完了しています。, time_up_feedback: 時間切れです。終了してフィードバックを確認してください。, practice_paused: 練習は一時停止中です。再開して続けてください。, coach_failed: コーチが応答できませんでした。しばらくしてから再試行してください。 }
+  nav: { main: メイン, home: ホーム, quick_start: クイックスタート, trainings: マイトレーニング, profile: プロフィール, account: アカウント設定, logout: ログアウト, login: ログイン, signup: アカウント作成, language: 表示言語, toggle: ナビゲーションを開く, account_menu: アカウントメニュー }
+  common: { cancel: キャンセル, delete: 削除, edit: 編集, save: 変更を保存, close: 閉じる, open: 開く, continue: 続ける, not_available: 該当なし, yes_continue: "はい、続けます", skip_content: メインコンテンツへ移動 }
+  date: { formats: { short: "%Y年%m月%d日" } }
+  time: { formats: { short: "%Y年%m月%d日 %H:%M" } }
+  trainings:
+    challenge_types:
+      interview: { label: 採用面接, description: 採用担当者からの質問に答えます。 }
+      negotiation: { label: 給与交渉, description: 採用担当者に希望条件の根拠を伝えます。 }
+    form: { mode: 練習モード, target_job: 希望職種, target_placeholder: マーケティングディレクター, description: 求人内容, description_placeholder: 求人票を貼り付けるか、仕事内容を数行で説明してください。, description_hint: コーチが職種に合った質問をするために使用します。任意です。, characters: 文字, practice_language: 練習言語, language_hint_new: "質問、音声会話、生成されるフィードバックにはこの言語が使われます。", language_hint_edit: "変更は今後の練習に適用され、過去の練習言語は変わりません。", examples: 入力例 }
+    new: { title: 新しいトレーニング, lead: 準備している内容をコーチに伝えてください。, submit: トレーニングを作成 }
+    edit: { title: トレーニングを編集, lead: 変更は次回の練習から適用されます。, submit: 変更を保存 }
+    index: { title: マイトレーニング, lead: "トレーニングを開いて再度練習するか、新しく作成します。", new: 新しいトレーニング, filter_label: 練習モードで絞り込む, language_filter: 練習言語で絞り込む, all_languages: すべての言語, all: すべて, interviews: 採用面接, negotiations: 給与交渉, search: 職種を検索, search_label: トレーニングを検索, no_description: 求人内容はまだありません, last: "前回：%{time}", no_results: 該当するトレーニングがありません。別の語句やフィルターをお試しください。, no_results_combined: "選択したモード、言語、検索条件に一致するトレーニングはありません。", empty_title: 最初のトレーニングを始めましょう, empty_text: 練習内容を選んでください。次の画面で職種と求人内容を追加できます。 }
+    language_badge: "練習言語：%{language}"
+    stats: { trainings: トレーニング, practices: 練習, average_score: 平均スコア, best: 最高スコア, average: 平均, answers: 送信した回答 }
+    show: { start: 練習を開始, starting: 開始中..., delete_confirm: このトレーニングと練習履歴を削除しますか？, progress: 進捗, history: 練習履歴, practice_number: "練習 #%{id}", completed: 完了, in_progress: 進行中, scores_label: 各評価項目のスコア, not_scored: 未採点, not_graded: 未評価, delete_practice_confirm: この練習とメッセージ、フィードバックを削除しますか？, no_practice: 練習はまだありません。最初のセッションは約10分です。, start_first: 最初の練習を開始 }
+    practice_count: { one: "%{count}回の練習", other: "%{count}回の練習" }
+    message_count: { one: "%{count}件のメッセージ", other: "%{count}件のメッセージ" }
+  profile:
+    language_heading: 言語設定
+    app_language: アプリの表示言語
+    practice_language: デフォルトの練習言語
+    language_hint: 表示言語と練習言語は独立しています。デフォルトは新しいトレーニングだけに適用されます。
+    title: プロフィール | InTrainView
+    heading: プロフィール
+    lead: すべて任意です。コーチがあなたに合った質問をするために使用します。
+    photo: プロフィール写真
+    change_photo: 写真を変更
+    change: 変更
+    upload: 写真をアップロード
+    remove: 削除
+    completion: プロフィール完成度
+    completion_text: 情報を追加するほど、実際の状況に近い練習ができます。
+    about: 基本情報
+    work: 仕事について
+    skills: スキル
+    bio_heading: 自己紹介
+    no_changes: 変更はありません
+    save: プロフィールを保存
+    avatar_type_error: JPG、PNG、WebP、GIF画像を使用してください。
+    avatar_size_error: 画像は5MB未満にしてください。
+    experiences: { no_experience_yet: 未経験, less_than_1_year: 1年未満, 1_to_3_years: 1〜3年, 3_to_5_years: 3〜5年, 5_to_10_years: 5〜10年, more_than_10_years: 10年以上 }
+    skill_options: { communication: コミュニケーション, leadership: リーダーシップ, teamwork: チームワーク, negotiation: 交渉, project_management: プロジェクト管理, data_analysis: データ分析, excel: Excel, public_speaking: プレゼンテーション, problem_solving: 問題解決, sales: 営業, marketing: マーケティング, ruby_on_rails: Ruby on Rails }
+    industries: { technology: テクノロジー, finance_and_banking: 金融・銀行, healthcare: 医療, education: 教育, marketing_and_advertising: マーケティング・広告, sales: 営業, consulting: コンサルティング, engineering: エンジニアリング, design_and_creative: デザイン・クリエイティブ, legal: 法務, hospitality_and_tourism: ホスピタリティ・観光, retail_and_luxury: 小売・ラグジュアリー, manufacturing: 製造, media_and_entertainment: メディア・エンターテインメント, public_sector: 公共部門, non_profit: 非営利, real_estate: 不動産, transport_and_logistics: 運輸・物流, energy: エネルギー, student_or_career_starter: 学生・キャリア初期, other: その他 }
+    countries: { peru: ペルー, france: フランス, japan: 日本, spain: スペイン, united_states: アメリカ合衆国, united_kingdom: イギリス, germany: ドイツ, mexico: メキシコ, argentina: アルゼンチン, brazil: ブラジル, canada: カナダ }
+    fields: { country: 国, country_prompt: 国を選択, birthday: 生年月日, industry: 業界, industry_prompt: 業界を選択, job_title: 職種, experience: 経験, skill_input: スキルを入力してEnterを押してください, skill_placeholder: 交渉, suggested_skills: おすすめのスキル, bio: "学歴、経歴、希望する仕事", bio_placeholder: "ビジネスを学び、マーケティングに携わってきました。現在は管理職を目指しています。" }
+  chats:
+    restart:
+      label: "音声モードを再開"
+      hint: "未送信の回答を破棄し、この設定でアシスタントの直前の返答をもう一度読み上げます。"
+      confirm: "未送信の回答を破棄し、音声モードを再開しますか？"
+      wait: "アシスタントの返答をお待ちください。"
+    practice_language: "練習言語：%{language}"
+    voice_mode: 音声モード
+    end_turn: 発言を終了
+    change_mode: モードを変更
+    pause: 一時停止
+    resume: 再開
+    finish: 終了
+    finish_confirm: 練習を終了してフィードバックを表示しますか？
+    evaluating: 評価中...
+    answer: { one: "%{count}件の回答", other: "%{count}件の回答" }
+    composer: { answer: 回答, time_up: 時間切れです, paused: 一時停止中, waiting: 返答を待っています..., type: 回答を入力, start_recording: 録音を開始, stop_recording: 録音を停止, send: 送信, recording: 録音した回答, hint: "Enterで送信、Shift+Enterで改行します。" }
+    status: { speech_unavailable: 音声再生を利用できません。, settings_failed: 音声モードを開始できませんでした。テキストモードに戻しました。, waiting_assistant: アシスタントの返答を待っています…, waiting_opening: 最初の質問を待っています…, speaking: アシスタントが話しています…, speech_failed: 音声再生に失敗しました。音声モードを切り替えてください。, requesting_microphone: マイクを要求しています…, listening_end: 聞き取り中… 終わったら発言を終了してください。, microphone_unavailable: マイクを利用できません。権限を確認してください。, transcribing: 回答を文字に変換しています…, requesting_access: マイクへのアクセスを要求しています…, listening_stop: 聞き取り中… 終わったら停止してください。, record_failed: 録音できませんでした。マイクの権限を確認してください。, preparing: 再生を準備しています…, review: 回答を確認して送信してください。, no_speech: 音声を検出できませんでした。もう一度録音してください。, transcribe_failed: "文字起こしできませんでした。%{message}", unsaved: 未保存の変更があります, five_minutes: 残り5分です, one_minute: 残り1分です, automatic: 自動, matching_voices: 練習言語に一致する音声を表示しています。, no_matching_voice: 一致する音声が見つかりません。ブラウザの言語フォールバックを使用します。, preview_failed: 音声プレビューに失敗しました。別の音声をお試しください。 }
+    voice_settings: { button: 音声設定, voice: 音声, speed: 読み上げ速度, preview: 試聴, preview_label: 選択した音声を試聴, reset: 自動に戻す, preview_text: 選択した練習用音声のプレビューです。 }
+    roles: { manager: 採用担当者, interviewer: 面接官, you: あなた }
+    back: トレーニングに戻る
+    time_left: 残り時間
+    paused: { title: 練習を一時停止しました, text: "タイマーは停止中です。残り%{time}です。再開するまで会話は非表示になります。", resume: 練習を再開, resuming: 再開中... }
+    empty: { title: 会話を始めましょう, text: "最初の回答を書くか、例文を選んでください。", starters: { negotiation: ["給与について相談したいです。", "オファーをいただいたので、条件について相談したいです。"], interview: ["本日はお時間をいただきありがとうございます。", "簡単に自己紹介させてください。"] } }
+    reply_failed: "%{role}が応答できませんでした。メッセージは保存されています。"
+    try_again: 再試行
+    trying: 再試行中...
+    get_reply: 返答を取得
+  grades:
+    criteria: { industry_knowledge: 業界知識, clarity: 明確さ, tone: 話し方, adaptability: 適応力, evidence_examples: 根拠と具体例, request_clarity: 要求の明確さ, assertiveness: 自信を持った主張, justification: 根拠, handling_objections: 反対意見への対応, win_win_orientation: 双方に有益な姿勢 }
+    verdicts: { unscored: 採点するには回答が不足しています, strong: 全体的に優れた回答です, good: "良い基礎ができています。いくつか改善点があります", practice: "練習を続けましょう。以下のアドバイスが役立ちます" }
+    complete: 練習完了
+    not_generated: フィードバックはまだ生成されていません。
+    time_used: "%{total}のうち%{used}を使用しました。"
+    practice_again: もう一度練習
+    out_of_ten: 10点満点
+    not_enough_evidence: 判断材料が不足しています
+    generate: フィードバックを生成
+  home:
+    title: InTrainView | 面接・給与交渉の練習
+    hero: { title: 本番の前に面接を練習しましょう。, lead: "相手役を務めるAIと採用面接や給与交渉を練習し、スキルごとの評価と改善点を確認できます。", interview: 面接を練習, negotiation: 交渉を練習 }
+    demo: { label: 練習セッションの例, name: "模擬面接：Rails開発者", live: 練習中, question_one: 誇りに思っているプロジェクトについて教えてください。, answer: 4人のチームで予約アプリを開発し、決済部分を担当しました。, question_two: 最も難しかった判断は何ですか？, scores: スコア, oral_skills: コミュニケーション, tip: "次回：回答を会社のニーズと結びつけましょう。" }
+    modes: { title: 練習する場面を選択, previous: 前へ, next: 次へ, interview: 採用担当者の質問に答える, negotiation: オファー条件を交渉する, raise_label: 昇給の相談, raise: 上司に希望を伝える, career_label: キャリアチェンジ, career: 新しい分野の面接を練習 }
+    steps: { title: ご利用の流れ, profile_title: あなたについて教えてください, profile_text: "経験について簡単な質問に答えます。省略できますが、入力するとより適した練習になります。", practice_title: AIと練習, practice_text: "面接または給与交渉を選びます。AIが相手役となり、回答に返答します。", feedback_title: スコアとアドバイスを確認, feedback_text: "スキルごとのスコア、アドバイス、次に取り組む内容を確認できます。" }
+    cta: 最初の練習を始めましょう。
+  auth:
+    login: { title: ログイン | InTrainView, heading: おかえりなさい, lead: ログインして練習を続けましょう。, new_here: 初めてですか？ }
+    signup: { title: アカウント作成 | InTrainView, heading: アカウントを作成, lead: 面接と給与交渉の練習を始めましょう。, submit: アカウントを作成, existing: すでにアカウントをお持ちですか？ }
+    account: { title: アカウント設定 | InTrainView, lead: メールアドレスまたはパスワードを変更します。, waiting: "確認待ち：%{email}", password_hint: 現在のパスワードを使用する場合は空欄にします, current_hint: 変更の確認に必要です, delete_title: アカウントを削除, delete_text: アカウントとすべてのトレーニングが削除されます。元に戻せません。, delete_button: アカウントを削除, delete_confirm: アカウントを完全に削除しますか？, back: マイトレーニングに戻る }
+    password: { forgot: パスワードをお忘れですか？, send: パスワード再設定の案内を送信, change: パスワードを変更, new: 新しいパスワード, confirm: 新しいパスワードを確認, submit: パスワードを変更 }
+    confirmation: { heading: 確認メールを再送, submit: 確認メールを再送, missing: 確認メールが届きませんか？ }
+    unlock: { heading: ロック解除メールを再送, submit: ロック解除メールを再送, missing: ロック解除メールが届きませんか？ }
+    minimum_password: { one: 1文字以上, other: "%{count}文字以上" }
+    provider: "%{provider}でログイン"
+  transcriptions: { complete: この練習は完了しています。, missing: 録音を追加してください。, failed: 文字起こしできませんでした。もう一度お試しください。 }
+  mailers: { hello: "%{email}さん、こんにちは。", welcome: "%{email}さん、ようこそ！", confirmation: { text: "以下のリンクからメールアドレスを確認してください：", link: アカウントを確認 }, reset: { text: パスワード変更のリクエストを受け付けました。以下のリンクをご利用ください。, link: パスワードを変更, ignore: "心当たりがない場合は、このメールを無視してください。", notice: リンクを開いて新しいパスワードを作成するまで変更されません。 }, password_changed: パスワードが変更されました。, unlock: { text: ログインの失敗が続いたためアカウントがロックされました。, instruction: "以下のリンクからロックを解除してください：", link: アカウントのロックを解除 }, email: { changing: "メールアドレスを%{email}に変更します。", changed: "メールアドレスを%{email}に変更しました。" } }
+  errors:
+    messages: { past: は過去の日付にしてください, realistic: が現実的ではありません, image_type: はJPG、PNG、WebP、GIF画像にしてください, file_size: は5MB未満にしてください, blank: を入力してください, invalid: は無効です, taken: はすでに使用されています, confirmation: が一致しません, too_short: "は短すぎます（%{count}文字以上）", inclusion: は一覧にありません, not_saved: { one: "1件のエラーにより保存できませんでした：", other: "%{count}件のエラーにより保存できませんでした：" } }
+  activerecord:
+    attributes:
+      user: { email: メールアドレス, password: パスワード, password_confirmation: パスワード確認, current_password: 現在のパスワード, remember_me: ログイン状態を保存, country: 国, birthday: 生年月日, industry: 業界, job_title: 職種, experience: 経験, skills: スキル, bio: 自己紹介, app_locale: 表示言語, practice_locale: デフォルトの練習言語 }
+      training: { challenge_type: 練習モード, target_job: 希望職種, job_description: 求人内容, practice_locale: 練習言語 }
+      message: { content: 回答 }
+  devise:
+    failure: { unauthenticated: 続けるにはログインまたはアカウント作成が必要です。, invalid: メールアドレスまたはパスワードが正しくありません。, already_authenticated: すでにログインしています。, timeout: セッションの有効期限が切れました。もう一度ログインしてください。 }
+    sessions: { signed_in: ログインしました。, signed_out: ログアウトしました。, already_signed_out: ログアウトしました。 }
+    registrations: { signed_up: ようこそ！アカウントを作成しました。, updated: アカウントを更新しました。, destroyed: アカウントを削除しました。 }
+    passwords: { send_instructions: パスワード再設定の案内を数分以内に送信します。, updated: パスワードを変更しました。 }

@@ -5,18 +5,19 @@ import Swal from "sweetalert2"
 // A form can name its confirm button with data-confirm-label="Finish".
 // Messages that start with "Delete" get the red button and the warning icon.
 function ask(message, element, submitter) {
-  const danger = /^delete/i.test(message)
+  const danger = element?.dataset?.confirmDanger === "true" || submitter?.dataset?.confirmDanger === "true" || /^delete/i.test(message)
+  const translated = (name, fallback) => document.querySelector(`meta[name="${name}"]`)?.content || fallback
   const label =
     (submitter && submitter.dataset.confirmLabel) ||
     (element && element.dataset && element.dataset.confirmLabel) ||
-    (danger ? "Delete" : "Yes, continue")
+    (danger ? translated("confirm-delete", "Delete") : translated("confirm-continue", "Yes, continue"))
 
   return Swal.fire({
     title: message,
     icon: danger ? "warning" : "question",
     showCancelButton: true,
     confirmButtonText: label,
-    cancelButtonText: "Cancel",
+    cancelButtonText: translated("confirm-cancel", "Cancel"),
     reverseButtons: true,
     focusCancel: danger,
     buttonsStyling: false,

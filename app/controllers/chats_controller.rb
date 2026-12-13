@@ -2,7 +2,7 @@ class ChatsController < ApplicationController
   def create # Handles the request to start a practice session.
     @training = current_user.trainings.find(params[:training_id]) # Finds a training owned by the signed-in user.
 
-    @chat = Chat.new(status: "in_progress") # Builds an unsaved chat with its starting status.
+    @chat = Chat.new(status: "in_progress", practice_locale: @training.practice_locale) # Snapshots the language.
     @chat.training = @training # Connects the chat to its training and, through it, its owner.
 
     if @chat.save # Saves the chat (the 15 minute timer starts here) and checks whether its validations passed.
@@ -26,7 +26,7 @@ class ChatsController < ApplicationController
     @chat.destroy!
 
     redirect_to training_path(@training),
-                notice: "Practice deleted.",
+                notice: t("flash.practice_deleted"),
                 status: :see_other
   end
 
@@ -37,7 +37,7 @@ class ChatsController < ApplicationController
     # When time is up, a practice can be finished even without an answer
     unless @chat.messages.where(role: "user").exists? || @chat.time_up?
       redirect_to chat_path(@chat),
-                  alert: "Answer at least one question before finishing.",
+                  alert: t("flash.answer_before_finishing"),
                   status: :see_other
       return
     end
@@ -46,7 +46,7 @@ class ChatsController < ApplicationController
     @chat.stop_timer!
 
     redirect_to chat_path(@chat),
-                notice: "Practice completed.",
+                notice: t("flash.practice_completed"),
                 status: :see_other
   end
 
@@ -69,10 +69,11 @@ class ChatsController < ApplicationController
 
   def create_opening_message # Generates the coach's opening turn for the new chat.
     rubyllm_chat = RubyLLM.chat(model: "gpt-4.1") # Starts an AI conversation using the lesson's model.
-    rubyllm_chat.with_instructions(Message.system_prompt(@training)) # Supplies the practice mode and job details.
+    rubyllm_chat.with_instructions(Message.system_prompt(@chat)) # Supplies the practice mode, language and job details.
 
     response = rubyllm_chat.ask( # Requests the first coach message.
-      "Begin the practice session. Briefly introduce yourself and ask your first question." # Tells the coach how to begin.
+      "Begin the practice session in #{Language::NATIVE_NAMES.fetch(@chat.practice_locale)}. " \
+      "Briefly introduce yourself and ask your first question."
     ) # Completes the request and assigns its result to response.
 
     @chat.messages.create!( # Saves the reply in this chat and raises an error if saving fails.

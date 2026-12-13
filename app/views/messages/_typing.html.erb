@@ -5,5 +5,5 @@
   <div class="chat-bubble" aria-label="<%= ai_name %> is typing">
     <span class="dot"></span><span class="dot"></span><span class="dot"></span>
   </div>
-  <%= button_to "Get the reply", chat_reply_path(chat), form: { hidden: true, data: { controller: "autosubmit" } } %>
+  <%= button_to t("chats.get_reply"), chat_reply_path(chat), form: { hidden: true, data: { controller: "autosubmit" } } %>
 </div>

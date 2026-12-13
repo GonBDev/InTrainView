@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_030000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -51,7 +51,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_030000) do
     t.datetime "updated_at", null: false
     t.integer "remaining_seconds", default: 900, null: false
     t.datetime "timer_started_at"
+    t.string "practice_locale", default: "en", null: false
     t.index ["training_id"], name: "index_chats_on_training_id"
+    t.check_constraint "practice_locale::text = ANY (ARRAY['en'::character varying, 'es'::character varying, 'fr'::character varying, 'ja'::character varying]::text[])", name: "chats_practice_locale_supported"
   end
 
   create_table "grades", force: :cascade do |t|
@@ -82,7 +84,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_030000) do
     t.bigint "user_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "practice_locale", default: "en", null: false
     t.index ["user_id"], name: "index_trainings_on_user_id"
+    t.check_constraint "practice_locale::text = ANY (ARRAY['en'::character varying, 'es'::character varying, 'fr'::character varying, 'ja'::character varying]::text[])", name: "trainings_practice_locale_supported"
   end
 
   create_table "users", force: :cascade do |t|
@@ -100,8 +104,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_030000) do
     t.string "experience"
     t.string "skills"
     t.text "bio"
+    t.string "app_locale", default: "en", null: false
+    t.string "practice_locale", default: "en", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.check_constraint "app_locale::text = ANY (ARRAY['en'::character varying, 'es'::character varying, 'fr'::character varying, 'ja'::character varying]::text[])", name: "users_app_locale_supported"
+    t.check_constraint "practice_locale::text = ANY (ARRAY['en'::character varying, 'es'::character varying, 'fr'::character varying, 'ja'::character varying]::text[])", name: "users_practice_locale_supported"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"

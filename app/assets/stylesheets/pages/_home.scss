@@ -17,7 +17,7 @@
 
 .hero-title {
   color: $white;
-  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-size: unquote("clamp(2.5rem, 5.2vw, 4.25rem)");
   line-height: 1.02;
   letter-spacing: -.03em;
   margin-bottom: 1.25rem;
@@ -223,7 +223,7 @@
 }
 
 .section-title {
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-size: unquote("clamp(1.8rem, 3vw, 2.5rem)");
   letter-spacing: -.02em;
   max-width: 24ch;
   margin-bottom: 0;
@@ -460,7 +460,7 @@
 
   h2 {
     color: $white;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-size: unquote("clamp(1.6rem, 3vw, 2.2rem)");
     letter-spacing: -.02em;
     margin: 0;
   }

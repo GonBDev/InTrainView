@@ -1,55 +1,86 @@
-<nav class="navbar navbar-expand-md navbar-dark navbar-intrain" aria-label="Main">
-  <div class="container">
+<nav class="navbar navbar-expand-md navbar-dark navbar-intrain" aria-label="<%= t('nav.main') %>">
+  <div class="container-fluid px-3">
     <%= link_to root_path, class: "navbar-brand", aria: { label: "InTrainView, home" } do %><%= render "shared/logo", on: :dark %><% end %>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="<%= t('nav.toggle') %>">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ms-auto align-items-md-center gap-md-2">
+      <ul class="navbar-nav align-items-md-center">
 
         <li class="nav-item">
-          <%= link_to "Home", root_path, class: "nav-link #{'active' if current_page?(root_path)}" %>
+          <%= link_to t("nav.home"), root_path, class: "nav-link #{'active' if current_page?(root_path)}" %>
         </li>
 
+        <% if user_signed_in? %>
+          <li class="nav-item">
+            <%= link_to t("nav.trainings"), trainings_path, class: "nav-link #{'active' if controller_name == 'trainings'}" %>
+          </li>
+        <% end %>
+      </ul>
+
+      <ul class="navbar-nav ms-md-auto align-items-md-center">
         <%# Quick start menu: opens on hover (desktop) or on click %>
         <li class="nav-item dropdown mega">
           <button type="button" class="nav-link dropdown-toggle" id="quickStartMenu" data-bs-toggle="dropdown" aria-expanded="false">
-            Quick start
+            <%= t("nav.quick_start") %>
           </button>
           <div class="dropdown-menu dropdown-menu-end mega-menu" aria-labelledby="quickStartMenu">
             <div class="mega-grid">
               <a href="<%= new_training_path(challenge_type: "interview") %>" class="mega-tile mega-blue">
                 <%= render "shared/tile_art", kind: "interview", css: "mega-art" %>
-                <span class="mega-title">Job interview</span>
-                <span class="mega-text">Answer the questions a recruiter would ask.</span>
+                <span class="mega-title"><%= t("trainings.challenge_types.interview.label") %></span>
+                <span class="mega-text"><%= t("trainings.challenge_types.interview.description") %></span>
               </a>
               <a href="<%= new_training_path(challenge_type: "negotiation") %>" class="mega-tile mega-orange">
                 <%= render "shared/tile_art", kind: "negotiation", css: "mega-art" %>
-                <span class="mega-title">Salary negotiation</span>
-                <span class="mega-text">Negotiate an offer during hiring.</span>
+                <span class="mega-title"><%= t("trainings.challenge_types.negotiation.label") %></span>
+                <span class="mega-text"><%= t("trainings.challenge_types.negotiation.description") %></span>
               </a>
               <a href="<%= new_training_path(challenge_type: "negotiation") %>" class="mega-tile mega-slate">
                 <%= render "shared/tile_art", kind: "raise", css: "mega-art" %>
-                <span class="mega-title">Ask for a raise</span>
-                <span class="mega-text">Make your case to your manager.</span>
+                <span class="mega-title"><%= t("home.modes.raise_label") %></span>
+                <span class="mega-text"><%= t("home.modes.raise") %></span>
               </a>
               <a href="<%= new_training_path(challenge_type: "interview") %>" class="mega-tile mega-light">
                 <%= render "shared/tile_art", kind: "career", css: "mega-art" %>
-                <span class="mega-title">New career</span>
-                <span class="mega-text">Interview in a field you are entering.</span>
+                <span class="mega-title"><%= t("home.modes.career_label") %></span>
+                <span class="mega-text"><%= t("home.modes.career") %></span>
               </a>
             </div>
           </div>
         </li>
 
-        <% if user_signed_in? %>
+        <% unless user_signed_in? %>
           <li class="nav-item">
-            <%= link_to "My trainings", trainings_path, class: "nav-link #{'active' if controller_name == 'trainings'}" %>
+            <%= link_to t("nav.login"), new_user_session_path, class: "nav-link" %>
           </li>
+          <li class="nav-item ms-md-2">
+            <%= link_to t("nav.signup"), new_user_registration_path,
+                class: "btn btn-accent btn-sm",
+                data: { controller: "ripple", action: "click->ripple#burst" } %>
+          </li>
+        <% end %>
+        <li class="nav-item dropdown">
+          <% current_locale = I18n.locale.to_s %>
+          <button class="nav-link dropdown-toggle text-nowrap" type="button" id="languageMenu"
+                  data-bs-toggle="dropdown" aria-expanded="false"
+                  aria-label="<%= t('nav.language') %> (<%= Language::NATIVE_NAMES.fetch(current_locale) %>)">
+            <i class="fa-solid fa-language me-1" aria-hidden="true"></i><%= current_locale.upcase %>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="languageMenu">
+            <% Language.options.each do |name, locale| %>
+              <%= button_to name, locale_path, method: :patch,
+                  params: { locale: locale, return_to: request.fullpath },
+                  class: "dropdown-item #{'active' if current_locale == locale}" %>
+            <% end %>
+          </div>
+        </li>
+
+        <% if user_signed_in? %>
           <li class="nav-item dropdown">
-            <button type="button" class="avatar-initial" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+            <button type="button" class="avatar-initial" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="<%= t('nav.account_menu') %>">
               <% if current_user.avatar.attached? %>
                 <%= image_tag current_user.avatar, alt: "", class: "avatar-photo" %>
               <% else %>
@@ -58,19 +89,16 @@
             </button>
             <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
               <p class="dropdown-email"><%= current_user.email %></p>
-              <%= link_to "Profile", profile_path, class: "dropdown-item #{'active' if controller_name == 'profiles'}" %>
-              <%= link_to "Account settings", edit_user_registration_path, class: "dropdown-item" %>
-              <%= link_to "Log out", destroy_user_session_path, data: { turbo_method: :delete }, class: "dropdown-item" %>
+              <%= link_to profile_path, class: "dropdown-item #{'active' if controller_name == 'profiles'}" do %>
+                <i class="fa-solid fa-user fa-fw me-2" aria-hidden="true"></i><%= t("nav.profile") %>
+              <% end %>
+              <%= link_to edit_user_registration_path, class: "dropdown-item" do %>
+                <i class="fa-solid fa-gear fa-fw me-2" aria-hidden="true"></i><%= t("nav.account") %>
+              <% end %>
+              <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "dropdown-item" do %>
+                <i class="fa-solid fa-right-from-bracket fa-fw me-2" aria-hidden="true"></i><%= t("nav.logout") %>
+              <% end %>
             </div>
-          </li>
-        <% else %>
-          <li class="nav-item">
-            <%= link_to "Log in", new_user_session_path, class: "nav-link" %>
-          </li>
-          <li class="nav-item ms-md-2">
-            <%= link_to "Create an account", new_user_registration_path,
-                class: "btn btn-accent btn-sm",
-                data: { controller: "ripple", action: "click->ripple#burst" } %>
           </li>
         <% end %>
       </ul>

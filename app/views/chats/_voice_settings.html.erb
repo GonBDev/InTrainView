@@ -1,0 +1,41 @@
+<% panel_id = "voice_settings_#{location}" %>
+<div id="<%= panel_id %>" class="voice-settings" data-talkback-target="settingsPanel" hidden>
+  <div class="voice-settings-grid">
+    <div>
+      <label for="voice_select_<%= location %>" class="field-label"><%= t("chats.voice_settings.voice") %></label>
+      <select id="voice_select_<%= location %>" class="form-select form-select-sm"
+              data-talkback-target="voiceSelect" data-action="change->talkback#selectVoice"
+              aria-describedby="voice_help_<%= location %>"></select>
+      <p id="voice_help_<%= location %>" class="field-hint" data-talkback-target="voiceHelp"></p>
+    </div>
+    <div>
+      <label for="voice_speed_<%= location %>" class="field-label">
+        <%= t("chats.voice_settings.speed") %>
+        <output data-talkback-target="speedValue">1.0×</output>
+      </label>
+      <input id="voice_speed_<%= location %>" type="range" min="0.8" max="1.2" step="0.1" value="1"
+             class="form-range" data-talkback-target="speed" data-action="input->talkback#changeSpeed">
+    </div>
+  </div>
+  <div class="voice-settings-actions">
+    <% if location == "paused" %>
+    <button type="button" class="btn btn-outline-primary btn-sm" data-talkback-target="previewButton"
+            data-action="talkback#preview" aria-label="<%= t('chats.voice_settings.preview_label') %>">
+      <%= t("chats.voice_settings.preview") %>
+    </button>
+    <% else %>
+      <button type="button" class="btn btn-outline-primary btn-sm" disabled
+              data-talkback-target="restartButton" data-action="talkback#restart"
+              data-confirm-restart="<%= t('chats.restart.confirm') %>" aria-describedby="restart_hint restart_wait">
+        <%= t("chats.restart.label") %>
+      </button>
+    <% end %>
+    <button type="button" class="btn btn-link btn-sm" data-action="talkback#resetSettings">
+      <%= t("chats.voice_settings.reset") %>
+    </button>
+  </div>
+  <% if location == "composer" %>
+    <p id="restart_hint" class="field-hint"><%= t("chats.restart.hint") %></p>
+    <p id="restart_wait" class="field-hint" data-talkback-target="restartHelp" hidden><%= t("chats.restart.wait") %></p>
+  <% end %>
+</div>

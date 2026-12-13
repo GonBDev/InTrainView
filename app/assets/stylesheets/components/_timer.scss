@@ -7,10 +7,12 @@
 
 .chat-tools {
   display: flex;
+  flex: 1 1 100%;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: .6rem .9rem;
+  padding-left: 3.5rem;
 }
 
 // ---------- Clock ----------
@@ -151,7 +153,8 @@
 }
 
 .chat-paused-card {
-  max-width: 24rem;
+  width: 100%;
+  max-width: 36rem;
   text-align: center;
 
   > svg {
@@ -175,6 +178,8 @@
     color: $muted;
   }
 }
+
+.chat-paused-card .voice-settings { margin-top: 1rem; }
 
 .chat-composer .chat-box textarea:disabled {
   cursor: not-allowed;
@@ -200,6 +205,7 @@
   .chat-tools {
     flex: 1 0 100%;
     justify-content: space-between;
+    padding-left: 0;
   }
 }
 

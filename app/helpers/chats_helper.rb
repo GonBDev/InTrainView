@@ -1,7 +1,7 @@
 module ChatsHelper
   # Name of the AI character, shown on its messages
   def ai_name_for(chat)
-    chat.training.challenge_type == "negotiation" ? "Manager" : "Interviewer"
+    t("chats.roles.#{chat.training.challenge_type == 'negotiation' ? 'manager' : 'interviewer'}")
   end
 
   # 905 -> "15:05"

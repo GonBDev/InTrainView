@@ -5,7 +5,7 @@ import { Controller } from "@hotwired/stimulus"
 // right even if the tab sleeps. When it reaches zero, the Finish form is sent by itself.
 export default class extends Controller {
   static targets = ["clock", "bar", "finish", "status"]
-  static values = { seconds: Number, total: Number, running: Boolean }
+  static values = { seconds: Number, total: Number, running: Boolean, five: String, one: String, up: String }
 
   connect() {
     this.deadline = Date.now() + this.secondsValue * 1000
@@ -51,7 +51,7 @@ export default class extends Controller {
 
   // Short messages for screen readers
   announce(left) {
-    const steps = { 300: "5 minutes left", 60: "1 minute left" }
+    const steps = { 300: this.fiveValue, 60: this.oneValue }
     Object.entries(steps).forEach(([at, text]) => {
       if (left <= Number(at) && !this.announced.has(at)) {
         this.announced.add(at)
@@ -66,7 +66,7 @@ export default class extends Controller {
     clearInterval(this.interval)
 
     this.element.dataset.state = "over"
-    if (this.hasStatusTarget) this.statusTarget.textContent = "Time is up"
+    if (this.hasStatusTarget) this.statusTarget.textContent = this.upValue
     if (this.hasFinishTarget) this.finishTarget.requestSubmit()
   }
 }

@@ -10,20 +10,29 @@
 <% time_up = @chat.time_up? %>
 
 <section class="chat-page">
+  <% voice_strings = t("chats.status").transform_values(&:to_s) %>
   <div class="chat-card<%= ' is-completed' if completed %>"
      data-controller="chat talkback"
+     data-talkback-locale-value="<%= Language::SPEECH_TAGS.fetch(@chat.practice_locale) %>"
+     data-talkback-translations-value="<%= voice_strings.to_json %>"
+     data-talkback-paused-value="<%= paused %>"
+     data-talkback-preview-value="<%= t("chats.voice_settings.preview_text", locale: @chat.practice_locale) %>"
      data-action="submit->talkback#stop
              turbo:before-cache@document->talkback#stop
              voice:transcribed->talkback#submitTurn
              voice:transcription-error->talkback#transcriptionFailed">
 
-    <header class="chat-top"<% unless completed %> data-controller="timer"
+    <header class="chat-top" data-action="turbo:submit-start->talkback#stop"<% unless completed %> data-controller="timer"
+            data-timer-five-value="<%= t('chats.status.five_minutes') %>"
+            data-timer-one-value="<%= t('chats.status.one_minute') %>"
+            data-timer-up-value="<%= t('chats.composer.time_up') %>"
             data-timer-seconds-value="<%= @chat.seconds_left %>" data-timer-total-value="<%= ChatTimer::LIMIT %>"
             data-timer-running-value="<%= @chat.timer_running? %>" data-state="<%= timer_state(@chat) %>"<% end %>>
-      <%= link_to training_path(training), class: "chat-back", aria: { label: "Back to training" } do %>&#8592;<% end %>
+      <%= link_to training_path(training), class: "chat-back", aria: { label: t("chats.back") } do %>&#8592;<% end %>
       <div class="chat-top-title">
         <h1><%= training.target_job %></h1>
-        <span class="chat-badge chat-badge-<%= kind %>"><%= kind == "negotiation" ? "Salary negotiation" : "Job interview" %></span>
+        <span class="chat-badge chat-badge-<%= kind %>"><%= challenge_label(kind) %></span>
+        <span class="chat-badge"><%= t("chats.practice_language", language: Language::NATIVE_NAMES.fetch(@chat.practice_locale)) %></span>
       </div>
 
       <div class="chat-tools">
@@ -35,14 +44,14 @@
                   data-talkback-target="toggle"
                   data-action="change->talkback#change"
                   <%= "disabled" if paused || time_up %>>
-            Voice mode
+            <%= t("chats.voice_mode") %>
           </label>
 
           <span data-talkback-target="status" role="status"></span>
         <% end %>
 
         <% unless completed %>
-          <div class="chat-timer" role="timer" aria-label="Time left">
+          <div class="chat-timer" role="timer" aria-label="<%= t('chats.time_left') %>">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2M9.5 2.5h5"></path></svg>
             <span class="chat-timer-clock" data-timer-target="clock"><%= format_clock(@chat.seconds_left) %></span>
           </div>
@@ -50,19 +59,19 @@
           <% if paused %>
             <%= button_to resume_chat_path(@chat), method: :patch, class: "chat-pause is-resume",
                 form: { class: "chat-finish-form" }, data: { turbo_submits_with: "..." } do %>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><span>Resume</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg><span><%= t("chats.resume") %></span>
             <% end %>
           <% elsif !time_up %>
             <%= button_to pause_chat_path(@chat), method: :patch, class: "chat-pause",
                 form: { class: "chat-finish-form" }, data: { turbo_submits_with: "..." } do %>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg><span>Pause</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg><span><%= t("chats.pause") %></span>
             <% end %>
           <% end %>
 
           <%= render "chats/finish", chat: @chat %>
 
           <%# Sent by the timer itself when the 15 minutes are over, no question asked %>
-          <%= button_to "Time is up", chat_path(@chat), method: :patch, class: "visually-hidden",
+          <%= button_to t("chats.composer.time_up"), chat_path(@chat), method: :patch, class: "visually-hidden",
               form: { hidden: true, data: { timer_target: "finish" } } %>
         <% end %>
       </div>
@@ -80,10 +89,16 @@
       <div class="chat-paused" role="status">
         <div class="chat-paused-card">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
-          <h2>Practice paused</h2>
-          <p>The timer is stopped. <%= format_clock(@chat.seconds_left) %> left. The conversation is hidden until you resume.</p>
-          <%= button_to "Resume practice", resume_chat_path(@chat), method: :patch, class: "btn btn-accent btn-lg",
-              form: { class: "inline-form" }, data: { turbo_submits_with: "Resuming..." } %>
+          <h2><%= t("chats.paused.title") %></h2>
+          <p><%= t("chats.paused.text", time: format_clock(@chat.seconds_left)) %></p>
+          <%= button_to t("chats.paused.resume"), resume_chat_path(@chat), method: :patch, class: "btn btn-accent btn-lg",
+              form: { class: "inline-form" }, data: { turbo_submits_with: t("chats.paused.resuming") } %>
+          <button type="button" class="btn btn-outline-primary"
+                  data-talkback-target="settingsButton" data-action="talkback#toggleSettings"
+                  aria-expanded="false" aria-controls="voice_settings_paused">
+            <%= t("chats.voice_settings.button") %>
+          </button>
+          <%= render "chats/voice_settings", location: "paused" %>
         </div>
       </div>
     <% end %>
@@ -92,10 +107,10 @@
       <% if messages.empty? %>
         <div class="chat-empty" id="chat_empty">
           <%= render "shared/tile_art", kind: kind, css: "chat-empty-art" %>
-          <h2>Start the conversation</h2>
-          <p>Write your first answer, or pick a starter.</p>
+          <h2><%= t("chats.empty.title") %></h2>
+          <p><%= t("chats.empty.text") %></p>
           <div class="chat-chips">
-            <% starters = kind == "negotiation" ? ["I would like to talk about my salary.", "I received an offer and want to discuss it."] : ["Hello, thank you for having me.", "Let me introduce myself in a few sentences."] %>
+            <% starters = t("chats.empty.starters.#{kind}") %>
             <% starters.each do |text| %>
               <button type="button" class="chat-chip" data-action="chat#fill" data-text="<%= text %>"><%= text %></button>
             <% end %>
@@ -121,15 +136,15 @@
       <section class="feedback" aria-labelledby="feedback-title">
         <div class="feedback-head">
           <div>
-            <h2 id="feedback-title">Practice complete</h2>
-            <p><%= grades.any? ? verdict_for(average) : "Your feedback is not generated yet." %></p>
-            <% if @chat.time_used %><p class="feedback-time">You used <%= format_clock(@chat.time_used) %> of <%= format_clock(ChatTimer::LIMIT) %>.</p><% end %>
+            <h2 id="feedback-title"><%= t("grades.complete") %></h2>
+            <p><%= grades.any? ? verdict_for(average) : t("grades.not_generated") %></p>
+            <% if @chat.time_used %><p class="feedback-time"><%= t("grades.time_used", used: format_clock(@chat.time_used), total: format_clock(ChatTimer::LIMIT)) %></p><% end %>
           </div>
           <div class="feedback-actions">
-            <a href="<%= training_path(training) %>" class="btn btn-ghost">Back to training</a>
-            <%= button_to "Practice again", training_chats_path(training), method: :post,
+            <a href="<%= training_path(training) %>" class="btn btn-ghost"><%= t("chats.back") %></a>
+            <%= button_to t("grades.practice_again"), training_chats_path(training), method: :post,
                 class: "btn btn-accent", form: { class: "inline-form" },
-                data: { turbo_submits_with: "Starting..." } %>
+                data: { turbo_submits_with: t("trainings.show.starting") } %>
           </div>
         </div>
 
@@ -143,9 +158,9 @@
               <div class="ring-text">
                 <% if average %>
                   <strong data-controller="countup" data-countup-end-value="<%= average %>" data-countup-decimals-value="1"><%= format_score(average) %></strong>
-                  <span>out of 10</span>
+                  <span><%= t("grades.out_of_ten") %></span>
                 <% else %>
-                  <strong>n/a</strong>
+                  <strong><%= t("common.not_available") %></strong>
                 <% end %>
               </div>
             </div>
@@ -154,8 +169,8 @@
               <% grades.each_with_index do |grade, index| %>
                 <li class="criterion tone-<%= score_tone(grade.score) %>" style="--i: <%= index %>; --v: <%= grade.score.nil? ? 0 : grade.score * 10 %>%">
                   <div class="criterion-head">
-                    <h3><%= grade.criterion %></h3>
-                    <span class="criterion-score"><%= grade.score.nil? ? "Not enough evidence" : "#{grade.score}/10" %></span>
+                    <h3><%= Grade.label(grade.criterion) %></h3>
+                    <span class="criterion-score"><%= grade.score.nil? ? t("grades.not_enough_evidence") : "#{grade.score}/10" %></span>
                   </div>
                   <div class="criterion-bar"><span></span></div>
                   <%= simple_format(h(grade.advice), class: "criterion-advice") %>
@@ -165,9 +180,9 @@
           </div>
         <% else %>
           <div class="feedback-empty">
-            <%= button_to "Generate feedback", chat_path(@chat), method: :patch,
+            <%= button_to t("grades.generate"), chat_path(@chat), method: :patch,
                 class: "btn btn-accent btn-lg", form: { class: "inline-form" },
-                data: { turbo_submits_with: "Evaluating..." } %>
+                data: { turbo_submits_with: t("chats.evaluating") } %>
           </div>
         <% end %>
       </section>

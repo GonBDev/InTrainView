@@ -1,7 +1,8 @@
 class TrainingsController < ApplicationController
   def new
     @training = current_user.trainings.build(
-      challenge_type: params[:challenge_type]
+      challenge_type: params[:challenge_type],
+      practice_locale: current_user.practice_locale
     )
   end
 
@@ -10,7 +11,7 @@ class TrainingsController < ApplicationController
     @training.status = "draft"
 
     if @training.save
-      redirect_to training_path(@training), notice: "Training created.", status: :see_other
+      redirect_to training_path(@training), notice: t("flash.training_created"), status: :see_other
     else
       render :new, status: :unprocessable_entity
     end
@@ -35,7 +36,7 @@ class TrainingsController < ApplicationController
     @training = current_user.trainings.find(params[:id])
 
     if @training.update(training_params)
-      redirect_to training_path(@training), notice: "Training updated.", status: :see_other
+      redirect_to training_path(@training), notice: t("flash.training_updated"), status: :see_other
     else
       render :edit, status: :unprocessable_entity
     end
@@ -45,12 +46,12 @@ class TrainingsController < ApplicationController
     @training = current_user.trainings.find(params[:id])
     @training.destroy!
 
-    redirect_to trainings_path, notice: "Training deleted.", status: :see_other
+    redirect_to trainings_path, notice: t("flash.training_deleted"), status: :see_other
   end
 
   private
 
   def training_params
-    params.require(:training).permit(:challenge_type, :target_job, :job_description)
+    params.require(:training).permit(:challenge_type, :target_job, :job_description, :practice_locale)
   end
 end

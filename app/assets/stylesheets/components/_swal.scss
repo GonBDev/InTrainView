@@ -2,7 +2,8 @@
 // Buttons reuse the app's own .btn classes, only the frame is styled here.
 
 .swal-popup.swal2-popup {
-  width: unquote("min(26rem, calc(100vw - 2rem))");
+  width: 26rem;
+  max-width: 90vw;
   padding: 1.75rem 1.5rem 1.5rem;
   border-radius: 1.25rem;
   background: $white;

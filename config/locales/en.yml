@@ -28,4 +28,113 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  language_name: English
+  flash: { profile_saved: "Profile saved.", training_created: "Training created.", training_updated: "Training updated.", training_deleted: "Training deleted.", practice_deleted: "Practice deleted.", practice_completed: "Practice completed.", answer_before_finishing: Answer at least one question before finishing., practice_already_complete: This practice session is already complete., time_up_feedback: Time is up. Finish the practice to see your feedback., practice_paused: The practice is paused. Resume it to keep going., coach_failed: The coach could not answer. Try again in a moment. }
+  nav: { main: Main, home: Home, quick_start: Quick start, trainings: My trainings, profile: Profile, account: Account settings, logout: Log out, login: Log in, signup: Create an account, language: Interface language, toggle: Toggle navigation, account_menu: Account menu }
+  common: { cancel: Cancel, delete: Delete, edit: Edit, save: Save changes, close: Close, open: Open, continue: Continue, not_available: n/a, yes_continue: "Yes, continue", skip_content: Skip to main content }
+  date: { formats: { short: "%b %d, %Y" } }
+  time: { formats: { short: "%b %d, %Y at %H:%M" } }
+  trainings:
+    challenge_types:
+      interview: { label: Job interview, description: Answer the questions a recruiter would ask. }
+      negotiation: { label: Salary negotiation, description: Defend your request with a hiring manager. }
+    form: { mode: Practice mode, target_job: Target job, target_placeholder: Marketing director, description: Job description, description_placeholder: "Paste the job posting, or describe the role in a few lines.", description_hint: The coach reads this to ask questions that fit the job. Optional., characters: characters, practice_language: Practice language, language_hint_new: "Questions, voice conversation, and generated feedback use this language.", language_hint_edit: "Changing this affects new practice attempts; previous attempts keep their language.", examples: Examples }
+    new: { title: New training, lead: Tell the coach what you are preparing for., submit: Start training }
+    edit: { title: Edit training, lead: Changes apply to your next practice., submit: Save changes }
+    index: { title: My trainings, lead: "Open a training to practice again, or create a new one.", new: New training, filter_label: Filter by practice mode, language_filter: Filter by practice language, all_languages: All languages, all: All, interviews: Job interviews, negotiations: Negotiations, search: Search a job, search_label: Search a training, no_description: No job description yet, last: "Last: %{time}", no_results: No training matches. Try another word or filter., no_results_combined: "No training matches the selected mode, language, and search.", empty_title: Start with your first training, empty_text: Choose what you want to practice. You can add the job and its description in the next step. }
+    language_badge: "Practice language: %{language}"
+    stats: { trainings: Trainings, practices: Practices, average_score: Average score, best: Best score, average: Average, answers: Answers sent }
+    show: { start: Start practice, starting: Starting..., delete_confirm: Delete this training and its practice history?, progress: Your progress, history: Practice history, practice_number: "Practice #%{id}", completed: Completed, in_progress: In progress, scores_label: Score for each criterion, not_scored: not scored, not_graded: Not graded, delete_practice_confirm: Delete this practice and all its messages and feedback?, no_practice: No practice yet. Your first session takes about ten minutes., start_first: Start your first practice }
+    practice_count: { one: "%{count} practice", other: "%{count} practices" }
+    message_count: { one: "%{count} message", other: "%{count} messages" }
+  profile:
+    language_heading: Language preferences
+    app_language: App language
+    practice_language: Default practice language
+    language_hint: Interface and practice languages are independent. The practice default applies only to new trainings.
+    title: Profile | InTrainView
+    heading: Your profile
+    lead: Everything here is optional. Your coach uses it to ask questions that fit you.
+    photo: Your photo
+    change_photo: Change photo
+    change: Change
+    upload: Upload photo
+    remove: Remove
+    completion: Profile completion
+    completion_text: The more you share, the more your practice looks like your real situation.
+    about: About you
+    work: Your work
+    skills: Skills
+    bio_heading: In your own words
+    no_changes: No changes yet
+    save: Save profile
+    avatar_type_error: Use a JPG, PNG, WebP or GIF image.
+    avatar_size_error: The image must be smaller than 5 MB.
+    experiences: { no_experience_yet: No experience yet, less_than_1_year: Less than 1 year, 1_to_3_years: 1 to 3 years, 3_to_5_years: 3 to 5 years, 5_to_10_years: 5 to 10 years, more_than_10_years: More than 10 years }
+    skill_options: { communication: Communication, leadership: Leadership, teamwork: Teamwork, negotiation: Negotiation, project_management: Project management, data_analysis: Data analysis, excel: Excel, public_speaking: Public speaking, problem_solving: Problem solving, sales: Sales, marketing: Marketing, ruby_on_rails: Ruby on Rails }
+    industries: { technology: Technology, finance_and_banking: Finance and banking, healthcare: Healthcare, education: Education, marketing_and_advertising: Marketing and advertising, sales: Sales, consulting: Consulting, engineering: Engineering, design_and_creative: Design and creative, legal: Legal, hospitality_and_tourism: Hospitality and tourism, retail_and_luxury: Retail and luxury, manufacturing: Manufacturing, media_and_entertainment: Media and entertainment, public_sector: Public sector, non_profit: Non-profit, real_estate: Real estate, transport_and_logistics: Transport and logistics, energy: Energy, student_or_career_starter: Student or career starter, other: Other }
+    countries: { peru: Peru, france: France, japan: Japan, spain: Spain, united_states: United States, united_kingdom: United Kingdom, germany: Germany, mexico: Mexico, argentina: Argentina, brazil: Brazil, canada: Canada }
+    fields: { country: Country, country_prompt: Select your country, birthday: Birthday, industry: Industry, industry_prompt: Select your industry, job_title: Job title, experience: Experience, skill_input: Type a skill and press Enter, skill_placeholder: Negotiation, suggested_skills: Suggested skills, bio: "Studies, background, what you are looking for", bio_placeholder: "I studied business in Paris, then worked in luxury marketing. I am now preparing for director roles." }
+  chats:
+    restart:
+      label: "Restart voice mode"
+      hint: "Discards your unsent answer and repeats the latest assistant reply using these settings."
+      confirm: "Discard your unsent answer and restart voice mode?"
+      wait: "Please wait for the assistant’s reply."
+    practice_language: "Practice language: %{language}"
+    voice_mode: Voice mode
+    end_turn: End turn
+    change_mode: Change mode
+    pause: Pause
+    resume: Resume
+    finish: Finish
+    finish_confirm: Finish this practice and get your feedback?
+    evaluating: Evaluating...
+    answer: { one: "%{count} answer", other: "%{count} answers" }
+    composer: { answer: Your answer, time_up: Time is up, paused: Paused, waiting: Waiting for the reply..., type: Type your answer, start_recording: Start recording, stop_recording: Stop recording, send: Send, recording: Your recorded answer, hint: "Enter to send. Shift+Enter for a new line. Press Finish when done." }
+    status: { speech_unavailable: Speech playback is unavailable., settings_failed: Voice mode could not start. Text mode has been restored., waiting_assistant: Waiting for the assistant…, waiting_opening: Waiting for the opening question…, speaking: Assistant speaking…, speech_failed: Speech playback failed. Switch voice mode off and on to retry., requesting_microphone: Requesting microphone…, listening_end: Listening… Press End turn when finished., microphone_unavailable: Microphone unavailable. Check permission and try again., transcribing: Transcribing your answer…, requesting_access: Requesting microphone access…, listening_stop: Listening… Press Stop when finished., record_failed: Could not record. Check microphone permission and try again., preparing: Preparing playback…, review: Review your answer then press Send., no_speech: No speech was detected. Please record again., transcribe_failed: "Could not transcribe. %{message}", unsaved: You have unsaved changes, five_minutes: 5 minutes left, one_minute: 1 minute left, automatic: Automatic, matching_voices: Showing voices that match the practice language., no_matching_voice: No matching installed voice was found. The browser will use its language fallback., preview_failed: Voice preview failed. Try another voice. }
+    voice_settings: { button: Voice settings, voice: Voice, speed: Speech speed, preview: Preview, preview_label: Preview the selected voice, reset: Reset to automatic, preview_text: This is a preview of your selected practice voice. }
+    roles: { manager: Manager, interviewer: Interviewer, you: You }
+    back: Back to training
+    time_left: Time left
+    paused: { title: Practice paused, text: "The timer is stopped. %{time} left. The conversation is hidden until you resume.", resume: Resume practice, resuming: Resuming... }
+    empty: { title: Start the conversation, text: "Write your first answer, or pick a starter.", starters: { negotiation: ["I would like to talk about my salary.", "I received an offer and want to discuss it."], interview: ["Hello, thank you for having me.", "Let me introduce myself in a few sentences."] } }
+    reply_failed: "The %{role} could not answer. Your message is saved."
+    try_again: Try again
+    trying: Trying...
+    get_reply: Get the reply
+  grades:
+    criteria: { industry_knowledge: Industry knowledge, clarity: Clarity, tone: Tone, adaptability: Adaptability, evidence_examples: Evidence and examples, request_clarity: Clarity of request, assertiveness: Assertiveness, justification: Justification, handling_objections: Handling objections, win_win_orientation: Win-win orientation }
+    verdicts: { unscored: Not enough answers to score yet, strong: Strong answers overall, good: "A good base, with a few gaps to close", practice: "Keep practicing, the advice below will help" }
+    complete: Practice complete
+    not_generated: Your feedback is not generated yet.
+    time_used: "You used %{used} of %{total}."
+    practice_again: Practice again
+    out_of_ten: out of 10
+    not_enough_evidence: Not enough evidence
+    generate: Generate feedback
+  home:
+    title: InTrainView | Interview and Salary Practice
+    hero: { title: Practice the interview before the real one., lead: "Rehearse job interviews and salary negotiations with an AI that plays the other side. Then see a score for each skill and what to improve.", interview: Practice interviewing, negotiation: Practice negotiating }
+    demo: { label: Example of a practice session, name: "Mock interview: Rails developer", live: Live, question_one: Tell me about a project you are proud of., answer: I built a booking app with a team of four and led the payments flow., question_two: What was the hardest decision you made on it?, scores: Your scores, oral_skills: Oral skills, tip: "Next time: link your answers to what the company needs." }
+    modes: { title: Choose your situation, previous: Previous, next: Next, interview: Answer a recruiter's questions, negotiation: Negotiate an offer, raise_label: Ask for a raise, raise: Talk to your manager, career_label: New career, career: Interview in a new field }
+    steps: { title: How it works, profile_title: Tell us about you, profile_text: "Answer a few quick questions about your experience. You can skip this step, but the practice will fit you better if you do it.", practice_title: Practice with the AI, practice_text: "Choose a job interview or a salary negotiation. The AI plays the other side and replies to every answer you give.", feedback_title: Get your scores and advice, feedback_text: "See a score for each skill, advice on every score, and a summary of what to work on next." }
+    cta: Start your first practice session.
+  auth:
+    login: { title: Log in | InTrainView, heading: Welcome back, lead: Log in to continue your practice., new_here: New here? }
+    signup: { title: Create an account | InTrainView, heading: Create your account, lead: Start practicing interviews and salary negotiations., submit: Create my account, existing: Already have an account? }
+    account: { title: Account settings | InTrainView, lead: Change your email or your password., waiting: "Waiting for confirmation of: %{email}", password_hint: Leave it blank to keep your current password, current_hint: We need it to confirm your changes, delete_title: Delete my account, delete_text: This removes your account and all your trainings. You cannot undo it., delete_button: Delete my account, delete_confirm: Delete your account for good?, back: Back to my trainings }
+    password: { forgot: Forgot your password?, send: Send me password reset instructions, change: Change your password, new: New password, confirm: Confirm your new password, submit: Change my password }
+    confirmation: { heading: Resend confirmation instructions, submit: Resend confirmation instructions, missing: "Didn't receive confirmation instructions?" }
+    unlock: { heading: Resend unlock instructions, submit: Resend unlock instructions, missing: "Didn't receive unlock instructions?" }
+    minimum_password: { one: At least 1 character, other: "At least %{count} characters" }
+    provider: "Sign in with %{provider}"
+  transcriptions: { complete: This practice session is complete., missing: Please provide a recording., failed: Could not transcribe the recording. Please try again. }
+  mailers: { hello: "Hello %{email}!", welcome: "Welcome %{email}!", confirmation: { text: "You can confirm your account email through the link below:", link: Confirm my account }, reset: { text: Someone requested a link to change your password. Use the link below., link: Change my password, ignore: "If you did not request this, please ignore this email.", notice: Your password will not change until you use the link and create a new one. }, password_changed: Your password has been changed., unlock: { text: Your account was locked after too many unsuccessful sign-in attempts., instruction: "Use the link below to unlock your account:", link: Unlock my account }, email: { changing: "Your email is being changed to %{email}.", changed: "Your email was changed to %{email}." } }
+  errors:
+    messages: { past: must be in the past, realistic: is not realistic, image_type: must be a JPG, PNG, WebP or GIF image, file_size: must be smaller than 5 MB, blank: can't be blank, invalid: is invalid, taken: has already been taken, confirmation: doesn't match, too_short: "is too short (minimum is %{count} characters)", inclusion: is not included in the list }
+  activerecord:
+    attributes:
+      user: { email: Email, password: Password, password_confirmation: Password confirmation, current_password: Current password, remember_me: Remember me, country: Country, birthday: Birthday, industry: Industry, job_title: Job title, experience: Experience, skills: Skills, bio: About you, app_locale: App language, practice_locale: Default practice language }
+      training: { challenge_type: Practice mode, target_job: Target job, job_description: Job description, practice_locale: Practice language }
+      message: { content: Answer }
