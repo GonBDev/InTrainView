@@ -13,7 +13,7 @@
   <% end %>
 
   <div class="chat-bubble">
-    <span class="visually-hidden"><%= you ? "You" : ai_name %>:</span>
+    <span class="visually-hidden"><%= you ? t("chats.roles.you") : ai_name %>:</span>
     <%= simple_format(h(message.content)) %>
   </div>
 </div>

@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Profile page: live completion bar, "unsaved changes" message and bio counter.
 export default class extends Controller {
+  static values = { unsaved: String }
   static targets = ["bar", "percent", "status", "saveBar", "bio", "count"]
 
   connect() {
@@ -12,7 +13,7 @@ export default class extends Controller {
   touch() {
     this.update()
     this.saveBarTarget.classList.add("is-dirty")
-    this.statusTarget.textContent = "You have unsaved changes"
+    this.statusTarget.textContent = this.unsavedValue
   }
 
   update() {

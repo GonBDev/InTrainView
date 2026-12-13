@@ -4,7 +4,7 @@ class TranscriptionsController < ApplicationController
     @chat = current_user.chats.find(params[:chat_id])
 
     if @chat.status == "completed"
-      render json: { error: "This practice session is complete." },
+      render json: { error: t("transcriptions.complete") },
              status: :unprocessable_entity
       return
     end
@@ -13,7 +13,7 @@ class TranscriptionsController < ApplicationController
     audio = params[:audio]
 
     unless audio.is_a?(ActionDispatch::Http::UploadedFile) && audio.size.positive?
-      render json: { error: "Please provide a recording." },
+      render json: { error: t("transcriptions.missing") },
              status: :unprocessable_entity
       return
     end
@@ -21,7 +21,10 @@ class TranscriptionsController < ApplicationController
     # Send the uploaded temporary file to the transcription model.
     transcription = RubyLLM.transcribe(
       audio.tempfile.path,
-      model: "whisper-1"
+      model: "whisper-1",
+      language: @chat.practice_locale,
+      prompt: "Professional #{Language::NATIVE_NAMES.fetch(@chat.practice_locale)} job interview or " \
+              "salary negotiation. Preserve names and technical terms."
     )
 
     # Return text for the browser to place in the answer box.
@@ -29,7 +32,7 @@ class TranscriptionsController < ApplicationController
   rescue RubyLLM::Error, Faraday::Error => e
     Rails.logger.warn("Transcription failed: #{e.class}")
 
-    render json: { error: "Could not transcribe the recording. Please try again." },
+    render json: { error: t("transcriptions.failed") },
            status: :bad_gateway
   end
 end

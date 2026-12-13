@@ -1,0 +1,116 @@
+fr:
+  language_name: Français
+  flash: { profile_saved: "Profil enregistré.", training_created: "Entraînement créé.", training_updated: "Entraînement mis à jour.", training_deleted: "Entraînement supprimé.", practice_deleted: "Exercice supprimé.", practice_completed: "Exercice terminé.", answer_before_finishing: Répondez à au moins une question avant de terminer., practice_already_complete: Cet exercice est déjà terminé., time_up_feedback: Le temps est écoulé. Terminez pour voir vos conseils., practice_paused: L’exercice est en pause. Reprenez-le pour continuer., coach_failed: Le coach n’a pas pu répondre. Réessayez dans un instant. }
+  nav: { main: Principal, home: Accueil, quick_start: Démarrage rapide, trainings: Mes entraînements, profile: Profil, account: Paramètres du compte, logout: Se déconnecter, login: Se connecter, signup: Créer un compte, language: Langue de l’interface, toggle: Ouvrir la navigation, account_menu: Menu du compte }
+  common: { cancel: Annuler, delete: Supprimer, edit: Modifier, save: Enregistrer, close: Fermer, open: Ouvrir, continue: Continuer, not_available: n/d, yes_continue: "Oui, continuer", skip_content: Aller au contenu principal }
+  date: { formats: { short: "%d/%m/%Y" } }
+  time: { formats: { short: "%d/%m/%Y à %H:%M" } }
+  trainings:
+    challenge_types:
+      interview: { label: Entretien d’embauche, description: Répondez aux questions d’un recruteur. }
+      negotiation: { label: Négociation salariale, description: Défendez votre demande face au recruteur. }
+    form: { mode: Mode d’exercice, target_job: Poste visé, target_placeholder: Directeur marketing, description: Description du poste, description_placeholder: Collez l’annonce ou décrivez le poste en quelques lignes., description_hint: Le coach l’utilise pour adapter ses questions. Facultatif., characters: caractères, practice_language: Langue de l’exercice, language_hint_new: "Les questions, la conversation vocale et les conseils utiliseront cette langue.", language_hint_edit: "Le changement concerne les nouveaux exercices ; les précédents gardent leur langue.", examples: Exemples }
+    new: { title: Nouvel entraînement, lead: Indiquez au coach ce que vous préparez., submit: Créer l’entraînement }
+    edit: { title: Modifier l’entraînement, lead: Les changements s’appliqueront au prochain exercice., submit: Enregistrer }
+    index: { title: Mes entraînements, lead: "Ouvrez un entraînement pour recommencer ou créez-en un.", new: Nouvel entraînement, filter_label: Filtrer par mode, language_filter: Filtrer par langue d’exercice, all_languages: Toutes les langues, all: Tous, interviews: Entretiens, negotiations: Négociations, search: Rechercher un poste, search_label: Rechercher un entraînement, no_description: Aucune description pour le moment, last: "Dernier : %{time}", no_results: Aucun entraînement ne correspond. Essayez un autre mot ou filtre., no_results_combined: "Aucun entraînement ne correspond au mode, à la langue et à la recherche sélectionnés.", empty_title: Commencez votre premier entraînement, empty_text: Choisissez ce que vous voulez pratiquer. Vous ajouterez le poste et sa description à l’étape suivante. }
+    language_badge: "Langue de l’exercice : %{language}"
+    stats: { trainings: Entraînements, practices: Exercices, average_score: Score moyen, best: Meilleur score, average: Moyenne, answers: Réponses envoyées }
+    show: { start: Commencer l’exercice, starting: Démarrage..., delete_confirm: Supprimer cet entraînement et son historique ?, progress: Votre progression, history: Historique des exercices, practice_number: "Exercice n° %{id}", completed: Terminé, in_progress: En cours, scores_label: Score de chaque critère, not_scored: non noté, not_graded: Non évalué, delete_practice_confirm: Supprimer cet exercice, ses messages et ses conseils ?, no_practice: Aucun exercice pour le moment. La première session dure environ dix minutes., start_first: Commencer votre premier exercice }
+    practice_count: { one: "%{count} exercice", other: "%{count} exercices" }
+    message_count: { one: "%{count} message", other: "%{count} messages" }
+  profile:
+    language_heading: Préférences linguistiques
+    app_language: Langue de l’application
+    practice_language: Langue d’exercice par défaut
+    language_hint: Les langues de l’interface et de l’exercice sont indépendantes. La valeur par défaut ne concerne que les nouveaux entraînements.
+    title: Profil | InTrainView
+    heading: Votre profil
+    lead: Tout est facultatif. Le coach s’en sert pour adapter ses questions.
+    photo: Votre photo
+    change_photo: Modifier la photo
+    change: Modifier
+    upload: Ajouter une photo
+    remove: Retirer
+    completion: Profil complété
+    completion_text: Plus vous partagez, plus l’exercice ressemble à votre situation réelle.
+    about: À propos de vous
+    work: Votre travail
+    skills: Compétences
+    bio_heading: Avec vos propres mots
+    no_changes: Aucun changement
+    save: Enregistrer le profil
+    avatar_type_error: Utilisez une image JPG, PNG, WebP ou GIF.
+    avatar_size_error: L’image doit faire moins de 5 Mo.
+    experiences: { no_experience_yet: Aucune expérience, less_than_1_year: Moins d’un an, 1_to_3_years: 1 à 3 ans, 3_to_5_years: 3 à 5 ans, 5_to_10_years: 5 à 10 ans, more_than_10_years: Plus de 10 ans }
+    skill_options: { communication: Communication, leadership: Leadership, teamwork: Travail d’équipe, negotiation: Négociation, project_management: Gestion de projet, data_analysis: Analyse de données, excel: Excel, public_speaking: Prise de parole, problem_solving: Résolution de problèmes, sales: Vente, marketing: Marketing, ruby_on_rails: Ruby on Rails }
+    industries: { technology: Technologie, finance_and_banking: Finance et banque, healthcare: Santé, education: Éducation, marketing_and_advertising: Marketing et publicité, sales: Vente, consulting: Conseil, engineering: Ingénierie, design_and_creative: Design et création, legal: Juridique, hospitality_and_tourism: Hôtellerie et tourisme, retail_and_luxury: Commerce et luxe, manufacturing: Industrie, media_and_entertainment: Médias et divertissement, public_sector: Secteur public, non_profit: Association, real_estate: Immobilier, transport_and_logistics: Transport et logistique, energy: Énergie, student_or_career_starter: Étudiant ou début de carrière, other: Autre }
+    countries: { peru: Pérou, france: France, japan: Japon, spain: Espagne, united_states: États-Unis, united_kingdom: Royaume-Uni, germany: Allemagne, mexico: Mexique, argentina: Argentine, brazil: Brésil, canada: Canada }
+    fields: { country: Pays, country_prompt: Choisissez votre pays, birthday: Date de naissance, industry: Secteur, industry_prompt: Choisissez votre secteur, job_title: Poste, experience: Expérience, skill_input: Saisissez une compétence puis Entrée, skill_placeholder: Négociation, suggested_skills: Compétences suggérées, bio: "Études, parcours et objectifs", bio_placeholder: "J’ai étudié le commerce puis travaillé dans le marketing. Je prépare maintenant des postes de direction." }
+  chats:
+    restart:
+      label: "Redémarrer le mode vocal"
+      hint: "Supprime votre réponse non envoyée et répète la dernière réponse de l’assistant avec ces réglages."
+      confirm: "Supprimer votre réponse non envoyée et redémarrer le mode vocal ?"
+      wait: "Attendez la réponse de l’assistant."
+    practice_language: "Langue de l’exercice : %{language}"
+    voice_mode: Mode vocal
+    end_turn: Terminer le tour
+    change_mode: Changer de mode
+    pause: Pause
+    resume: Reprendre
+    finish: Terminer
+    finish_confirm: Terminer cet exercice et obtenir vos conseils ?
+    evaluating: Évaluation...
+    answer: { one: "%{count} réponse", other: "%{count} réponses" }
+    composer: { answer: Votre réponse, time_up: Temps écoulé, paused: En pause, waiting: En attente de la réponse..., type: Saisissez votre réponse, start_recording: Démarrer l’enregistrement, stop_recording: Arrêter l’enregistrement, send: Envoyer, recording: Votre réponse enregistrée, hint: "Entrée pour envoyer. Maj+Entrée pour une nouvelle ligne." }
+    status: { speech_unavailable: La lecture vocale n’est pas disponible., settings_failed: Impossible de démarrer le mode vocal. Le mode texte a été rétabli., waiting_assistant: En attente de l’assistant…, waiting_opening: En attente de la première question…, speaking: L’assistant parle…, speech_failed: Échec de la lecture. Réactivez le mode vocal., requesting_microphone: Demande du microphone…, listening_end: Écoute… Appuyez sur Terminer le tour., microphone_unavailable: Microphone indisponible. Vérifiez l’autorisation., transcribing: Transcription de votre réponse…, requesting_access: Demande d’accès au microphone…, listening_stop: Écoute… Appuyez sur Arrêter., record_failed: Enregistrement impossible. Vérifiez l’autorisation., preparing: Préparation de la lecture…, review: Relisez votre réponse puis appuyez sur Envoyer., no_speech: Aucune voix détectée. Enregistrez à nouveau., transcribe_failed: "Transcription impossible. %{message}", unsaved: Vous avez des modifications non enregistrées, five_minutes: Il reste 5 minutes, one_minute: Il reste 1 minute, automatic: Automatique, matching_voices: Les voix correspondant à la langue de l’exercice sont affichées., no_matching_voice: Aucune voix installée ne correspond. Le navigateur utilisera sa voix par défaut pour la langue., preview_failed: Échec de l’aperçu. Essayez une autre voix. }
+    voice_settings: { button: Réglages de la voix, voice: Voix, speed: Vitesse de parole, preview: Écouter, preview_label: Écouter la voix sélectionnée, reset: Réinitialiser en automatique, preview_text: Ceci est un aperçu de la voix choisie pour l’exercice. }
+    roles: { manager: Responsable, interviewer: Recruteur, you: Vous }
+    back: Retour à l’entraînement
+    time_left: Temps restant
+    paused: { title: Exercice en pause, text: "Le chronomètre est arrêté. Il reste %{time}. La conversation est masquée jusqu’à la reprise.", resume: Reprendre l’exercice, resuming: Reprise... }
+    empty: { title: Commencez la conversation, text: "Écrivez votre première réponse ou choisissez une suggestion.", starters: { negotiation: ["Je souhaite parler de mon salaire.", "J’ai reçu une offre et souhaite en discuter."], interview: ["Bonjour, merci de me recevoir.", "Permettez-moi de me présenter brièvement."] } }
+    reply_failed: "Le %{role} n’a pas pu répondre. Votre message est enregistré."
+    try_again: Réessayer
+    trying: Nouvel essai...
+    get_reply: Obtenir la réponse
+  grades:
+    criteria: { industry_knowledge: Connaissance du secteur, clarity: Clarté, tone: Ton, adaptability: Adaptabilité, evidence_examples: Preuves et exemples, request_clarity: Clarté de la demande, assertiveness: Assurance, justification: Justification, handling_objections: Gestion des objections, win_win_orientation: Accord gagnant-gagnant }
+    verdicts: { unscored: Pas encore assez de réponses pour attribuer un score, strong: Des réponses solides dans l’ensemble, good: "Une bonne base, avec quelques points à améliorer", practice: "Continuez à vous entraîner ; les conseils ci-dessous vous aideront" }
+    complete: Exercice terminé
+    not_generated: Vos conseils n’ont pas encore été générés.
+    time_used: "Vous avez utilisé %{used} sur %{total}."
+    practice_again: Recommencer
+    out_of_ten: sur 10
+    not_enough_evidence: Pas assez d’éléments
+    generate: Générer les conseils
+  home:
+    title: InTrainView | Entraînement aux entretiens et négociations
+    hero: { title: Entraînez-vous avant le véritable entretien., lead: "Répétez vos entretiens et négociations salariales avec une IA qui joue l’autre partie, puis découvrez vos scores et vos axes d’amélioration.", interview: Simuler un entretien, negotiation: Simuler une négociation }
+    demo: { label: Exemple d’exercice, name: "Entretien blanc : développeur Rails", live: En direct, question_one: Parlez-moi d’un projet dont vous êtes fier., answer: J’ai créé une application de réservation avec une équipe de quatre personnes et dirigé le paiement., question_two: Quelle a été la décision la plus difficile ?, scores: Vos scores, oral_skills: Expression orale, tip: "La prochaine fois : reliez vos réponses aux besoins de l’entreprise." }
+    modes: { title: Choisissez votre situation, previous: Précédent, next: Suivant, interview: Répondez aux questions d’un recruteur, negotiation: Négociez une offre, raise_label: Demander une augmentation, raise: Parlez à votre responsable, career_label: Nouvelle carrière, career: Passez un entretien dans un nouveau domaine }
+    steps: { title: Comment ça marche, profile_title: Parlez-nous de vous, profile_text: "Répondez à quelques questions sur votre expérience. Cette étape est facultative, mais améliore la personnalisation.", practice_title: Entraînez-vous avec l’IA, practice_text: "Choisissez un entretien ou une négociation. L’IA joue l’autre partie et répond à chacune de vos réponses.", feedback_title: Recevez vos scores et conseils, feedback_text: "Consultez le score de chaque compétence, des conseils et un résumé des points à travailler." }
+    cta: Commencez votre premier exercice.
+  auth:
+    login: { title: Connexion | InTrainView, heading: Bon retour, lead: Connectez-vous pour poursuivre votre entraînement., new_here: Nouveau ici ? }
+    signup: { title: Créer un compte | InTrainView, heading: Créez votre compte, lead: Commencez à préparer vos entretiens et négociations., submit: Créer mon compte, existing: Vous avez déjà un compte ? }
+    account: { title: Paramètres du compte | InTrainView, lead: Modifiez votre e-mail ou votre mot de passe., waiting: "En attente de confirmation : %{email}", password_hint: Laissez vide pour conserver votre mot de passe, current_hint: Nécessaire pour confirmer vos modifications, delete_title: Supprimer mon compte, delete_text: Cette action supprime votre compte et tous vos entraînements. Elle est irréversible., delete_button: Supprimer mon compte, delete_confirm: Supprimer définitivement votre compte ?, back: Retour à mes entraînements }
+    password: { forgot: Mot de passe oublié ?, send: Envoyer les instructions de réinitialisation, change: Modifier votre mot de passe, new: Nouveau mot de passe, confirm: Confirmer le nouveau mot de passe, submit: Modifier mon mot de passe }
+    confirmation: { heading: Renvoyer les instructions de confirmation, submit: Renvoyer les instructions, missing: Vous n’avez pas reçu les instructions de confirmation ? }
+    unlock: { heading: Renvoyer les instructions de déverrouillage, submit: Renvoyer les instructions, missing: Vous n’avez pas reçu les instructions de déverrouillage ? }
+    minimum_password: { one: Au moins 1 caractère, other: "Au moins %{count} caractères" }
+    provider: "Se connecter avec %{provider}"
+  transcriptions: { complete: Cet exercice est terminé., missing: Ajoutez un enregistrement., failed: La transcription a échoué. Réessayez. }
+  mailers: { hello: "Bonjour %{email} !", welcome: "Bienvenue %{email} !", confirmation: { text: "Confirmez l’adresse e-mail de votre compte avec le lien ci-dessous :", link: Confirmer mon compte }, reset: { text: Une demande de changement de mot de passe a été reçue. Utilisez le lien ci-dessous., link: Modifier mon mot de passe, ignore: "Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail.", notice: Votre mot de passe ne changera qu’après avoir utilisé le lien et créé un nouveau mot de passe. }, password_changed: Votre mot de passe a été modifié., unlock: { text: Votre compte a été verrouillé après trop de tentatives infructueuses., instruction: "Utilisez le lien ci-dessous pour le déverrouiller :", link: Déverrouiller mon compte }, email: { changing: "Votre e-mail va être remplacé par %{email}.", changed: "Votre e-mail a été remplacé par %{email}." } }
+  errors:
+    messages: { past: doit être dans le passé, realistic: n’est pas réaliste, image_type: doit être une image JPG, PNG, WebP ou GIF, file_size: doit faire moins de 5 Mo, blank: ne peut pas être vide, invalid: n’est pas valide, taken: est déjà utilisé, confirmation: ne correspond pas, too_short: "est trop court (%{count} caractères minimum)", inclusion: n’est pas inclus dans la liste, not_saved: { one: "Une erreur a empêché l’enregistrement :", other: "%{count} erreurs ont empêché l’enregistrement :" } }
+  activerecord:
+    attributes:
+      user: { email: E-mail, password: Mot de passe, password_confirmation: Confirmation du mot de passe, current_password: Mot de passe actuel, remember_me: Se souvenir de moi, country: Pays, birthday: Date de naissance, industry: Secteur, job_title: Poste, experience: Expérience, skills: Compétences, bio: À propos de vous, app_locale: Langue de l’application, practice_locale: Langue d’exercice par défaut }
+      training: { challenge_type: Mode d’exercice, target_job: Poste visé, job_description: Description du poste, practice_locale: Langue de l’exercice }
+      message: { content: Réponse }
+  devise:
+    failure: { unauthenticated: Vous devez vous connecter ou créer un compte pour continuer., invalid: E-mail ou mot de passe incorrect., already_authenticated: Vous êtes déjà connecté., timeout: Votre session a expiré. Reconnectez-vous. }
+    sessions: { signed_in: Connexion réussie., signed_out: Déconnexion réussie., already_signed_out: Déconnexion réussie. }
+    registrations: { signed_up: Bienvenue ! Votre compte a été créé., updated: Votre compte a été mis à jour., destroyed: Votre compte a été supprimé. }
+    passwords: { send_instructions: Vous recevrez les instructions de réinitialisation dans quelques minutes., updated: Votre mot de passe a été modifié. }

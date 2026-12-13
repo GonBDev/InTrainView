@@ -1,17 +1,25 @@
 # Small helpers for the trainings pages and the practice feedback.
 module TrainingsHelper
+  def locale_badge(locale)
+    locale.to_s.upcase == "JA" ? "JA" : locale.to_s.upcase
+  end
+
+  def locale_name(locale)
+    Language::NATIVE_NAMES.fetch(locale.to_s, locale.to_s)
+  end
+
   def challenge_kind(type)
     type == "negotiation" ? "negotiation" : "interview"
   end
 
   def challenge_label(type)
-    type == "negotiation" ? "Salary negotiation" : "Job interview"
+    t("trainings.challenge_types.#{challenge_kind(type)}.label")
   end
 
   # { "Clarity" => 7, "Tone" => nil, ... } in the order of the criteria of the training
   def chat_scores(chat)
-    by_criterion = chat.grades.index_by(&:criterion)
-    Grade::CRITERIA.fetch(chat.training.challenge_type).index_with { |name| by_criterion[name]&.score }
+    by_criterion = chat.grades.index_by(&:criterion_id)
+    Grade::CRITERIA.fetch(chat.training.challenge_type).index_with { |id| by_criterion[id]&.score }
   end
 
   # Average of the scored criteria, or nil when the practice is not graded
@@ -52,14 +60,14 @@ module TrainingsHelper
   end
 
   def verdict_for(average)
-    return "Not enough answers to score yet" if average.nil?
+    return t("grades.verdicts.unscored") if average.nil?
 
     if average >= 8
-      "Strong answers overall"
+      t("grades.verdicts.strong")
     elsif average >= 6
-      "A good base, with a few gaps to close"
+      t("grades.verdicts.good")
     else
-      "Keep practicing, the advice below will help"
+      t("grades.verdicts.practice")
     end
   end
 end

@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
     <title><%= content_for(:title) || "In Train View" %></title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="In Train View">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="confirm-delete" content="<%= t('common.delete') %>">
+    <meta name="confirm-continue" content="<%= t('common.yes_continue') %>">
+    <meta name="confirm-cancel" content="<%= t('common.cancel') %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -26,7 +29,7 @@
   <body>
 
 
-      <%= link_to "Skip to main content", "#main-content", class: "visually-hidden-focusable" %>
+      <%= link_to t("common.skip_content"), "#main-content", class: "visually-hidden-focusable" %>
       <header>
         <%= render "shared/navbar" %> <!-- 👈 Add this for navbar -->
       </header>

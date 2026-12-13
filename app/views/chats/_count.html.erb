@@ -1,1 +1,2 @@
-<span id="chat_count" class="chat-count"><%= pluralize(chat.messages.where(role: "user").count, "answer") %></span>
+<% count = chat.messages.where(role: "user").count %>
+<span id="chat_count" class="chat-count"><%= t("chats.answer", count: count) %></span>

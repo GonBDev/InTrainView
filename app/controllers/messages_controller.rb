@@ -7,21 +7,21 @@ class MessagesController < ApplicationController
 
     if @chat.status == "completed"
       redirect_to chat_path(@chat),
-                  alert: "This practice session is already complete.",
+                  alert: t("flash.practice_already_complete"),
                   status: :see_other
       return
     end
 
     if @chat.time_up?
       redirect_to chat_path(@chat),
-                  alert: "Time is up. Finish the practice to see your feedback.",
+                  alert: t("flash.time_up_feedback"),
                   status: :see_other
       return
     end
 
     if @chat.paused?
       redirect_to chat_path(@chat),
-                  alert: "The practice is paused. Resume it to keep going.",
+                  alert: t("flash.practice_paused"),
                   status: :see_other
       return
     end

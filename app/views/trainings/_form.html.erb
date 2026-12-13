@@ -1,6 +1,5 @@
 <% suggestions = [current_user.try(:job_title).presence, "Marketing manager", "Software developer", "Sales representative", "Product designer"].compact.uniq.first(5) %>
-<% modes = [["interview", "Job interview", "Answer the questions a recruiter would ask."],
-            ["negotiation", "Salary negotiation", "Defend your request with a hiring manager."]] %>
+<% modes = %w[interview negotiation].map { |mode| [mode, t("trainings.challenge_types.#{mode}.label"), t("trainings.challenge_types.#{mode}.description")] } %>
 
 <%= form_with model: training, class: "t-form", data: { controller: "training-form" } do |f| %>
   <% if training.errors.any? %>
@@ -8,7 +7,7 @@
   <% end %>
 
   <fieldset class="mode-picker">
-    <legend class="field-label">Practice mode</legend>
+    <legend class="field-label"><%= t("trainings.form.mode") %></legend>
     <div class="mode-options">
       <% modes.each do |value, label, text| %>
         <label class="mode-tile mode-tile-<%= value %>">
@@ -25,10 +24,10 @@
   </fieldset>
 
   <div class="t-field">
-    <%= f.label :target_job, "Target job", class: "field-label" %>
-    <%= f.text_field :target_job, class: "form-control", placeholder: "Marketing director", maxlength: 80,
+    <%= f.label :target_job, t("trainings.form.target_job"), class: "field-label" %>
+    <%= f.text_field :target_job, class: "form-control", placeholder: t("trainings.form.target_placeholder"), maxlength: 80,
         data: { training_form_target: "job" } %>
-    <div class="suggestions" aria-label="Examples">
+    <div class="suggestions" aria-label="<%= t('trainings.form.examples') %>">
       <% suggestions.each do |text| %>
         <button type="button" class="suggest" data-action="training-form#fill" data-text="<%= text %>"><%= text %></button>
       <% end %>
@@ -36,19 +35,25 @@
   </div>
 
   <div class="t-field">
-    <%= f.label :job_description, "Job description", class: "field-label" %>
+    <%= f.label :job_description, t("trainings.form.description"), class: "field-label" %>
     <%= f.text_area :job_description, rows: 6, class: "form-control",
-        placeholder: "Paste the job posting, or describe the role in a few lines.",
+        placeholder: t("trainings.form.description_placeholder"),
         data: { training_form_target: "description", action: "input->training-form#count" } %>
     <p class="field-hint">
-      <span>The coach reads this to ask questions that fit the job. Optional.</span>
-      <span><span data-training-form-target="count">0</span> characters</span>
+      <span><%= t("trainings.form.description_hint") %></span>
+      <span><span data-training-form-target="count">0</span> <%= t("trainings.form.characters") %></span>
     </p>
+  </div>
+
+  <div class="t-field">
+    <%= f.label :practice_locale, t("trainings.form.practice_language"), class: "field-label" %>
+    <%= f.select :practice_locale, Language.options, {}, class: "form-select" %>
+    <p class="field-hint"><%= t(training.persisted? ? "trainings.form.language_hint_edit" : "trainings.form.language_hint_new") %></p>
   </div>
 
   <div class="form-actions">
     <%= f.button submit_label, type: "submit", class: "btn btn-accent btn-lg",
         data: { controller: "ripple", action: "click->ripple#burst" } %>
-    <%= link_to "Cancel", cancel_path, class: "cancel-link" %>
+    <%= link_to t("common.cancel"), cancel_path, class: "cancel-link" %>
   </div>
 <% end %>

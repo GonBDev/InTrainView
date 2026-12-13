@@ -1,4 +1,4 @@
-<% content_for :title, "My trainings | InTrainView" %>
+<% content_for :title, "#{t('trainings.index.title')} | InTrainView" %>
 <% trainings = @trainings.to_a %>
 <% stats = trainings.map { |training| training_stats(training) } %>
 <% total_practices = stats.sum { |stat| stat[:practices] } %>
@@ -8,40 +8,50 @@
 <section class="page" data-controller="filter">
   <header class="page-head">
     <div>
-      <h1 class="page-title">My trainings</h1>
-      <p class="page-lead">Open a training to practice again, or create a new one.</p>
+      <h1 class="page-title"><%= t("trainings.index.title") %></h1>
+      <p class="page-lead"><%= t("trainings.index.lead") %></p>
     </div>
-    <%= link_to "New training", new_training_path, class: "btn btn-accent btn-lg",
+    <%= link_to t("trainings.index.new"), new_training_path, class: "btn btn-accent btn-lg",
         data: { controller: "ripple", action: "click->ripple#burst" } %>
   </header>
 
   <% if trainings.any? %>
     <dl class="stat-band">
       <div>
-        <dt>Trainings</dt>
+        <dt><%= t("trainings.stats.trainings") %></dt>
         <dd data-controller="countup" data-countup-end-value="<%= trainings.size %>"><%= trainings.size %></dd>
       </div>
       <div>
-        <dt>Practices</dt>
+        <dt><%= t("trainings.stats.practices") %></dt>
         <dd data-controller="countup" data-countup-end-value="<%= total_practices %>"><%= total_practices %></dd>
       </div>
       <div>
-        <dt>Average score</dt>
+        <dt><%= t("trainings.stats.average_score") %></dt>
         <% if overall %>
           <dd data-controller="countup" data-countup-end-value="<%= overall %>" data-countup-decimals-value="1"><%= format_score(overall) %></dd>
         <% else %>
-          <dd class="is-empty">n/a</dd>
+          <dd class="is-empty"><%= t("common.not_available") %></dd>
         <% end %>
       </div>
     </dl>
 
     <div class="toolbar">
-      <div class="tabs" role="group" aria-label="Filter by practice mode">
-        <button type="button" class="tab is-active" aria-pressed="true" data-filter-target="tab" data-kind="all" data-action="filter#show">All</button>
-        <button type="button" class="tab" aria-pressed="false" data-filter-target="tab" data-kind="interview" data-action="filter#show">Job interviews</button>
-        <button type="button" class="tab" aria-pressed="false" data-filter-target="tab" data-kind="negotiation" data-action="filter#show">Negotiations</button>
+      <div class="tabs" role="group" aria-label="<%= t('trainings.index.filter_label') %>">
+        <button type="button" class="tab is-active" aria-pressed="true" data-filter-target="tab" data-kind="all" data-action="filter#show"><%= t("trainings.index.all") %></button>
+        <button type="button" class="tab" aria-pressed="false" data-filter-target="tab" data-kind="interview" data-action="filter#show"><%= t("trainings.index.interviews") %></button>
+        <button type="button" class="tab" aria-pressed="false" data-filter-target="tab" data-kind="negotiation" data-action="filter#show"><%= t("trainings.index.negotiations") %></button>
       </div>
-      <input type="search" class="form-control search" placeholder="Search a job" aria-label="Search a training"
+      <label class="language-filter">
+        <span class="visually-hidden"><%= t("trainings.index.language_filter") %></span>
+        <select class="form-select form-select-sm" data-filter-target="language"
+                data-action="change->filter#language" aria-label="<%= t('trainings.index.language_filter') %>">
+          <option value="all"><%= t("trainings.index.all_languages") %></option>
+          <% Language.options.each do |name, locale| %>
+            <option value="<%= locale %>"><%= name %></option>
+          <% end %>
+        </select>
+      </label>
+      <input type="search" class="form-control search" placeholder="<%= t('trainings.index.search') %>" aria-label="<%= t('trainings.index.search_label') %>"
              data-filter-target="query" data-action="input->filter#search">
     </div>
 
@@ -50,19 +60,23 @@
         <% stat = stats[index] %>
         <% kind = challenge_kind(training.challenge_type) %>
         <a href="<%= training_path(training) %>" class="t-card t-card-<%= kind %>"
-           data-filter-target="item" data-kind="<%= kind %>" data-title="<%= training.target_job.to_s.downcase %>"
+           data-filter-target="item" data-kind="<%= kind %>" data-locale="<%= training.practice_locale %>"
+           data-title="<%= training.target_job.to_s.downcase %>"
            style="--i: <%= [index, 8].min %>">
           <span class="t-card-top">
             <span class="tile-pill"><%= challenge_label(training.challenge_type) %></span>
+            <span class="language-badge" aria-label="<%= t('trainings.language_badge', language: locale_name(training.practice_locale)) %>">
+              <%= locale_badge(training.practice_locale) %>
+            </span>
             <%= render "shared/tile_art", kind: kind, css: "t-art" %>
           </span>
           <span class="t-card-body">
             <span class="t-title"><%= training.target_job %></span>
-            <span class="t-desc"><%= truncate(training.job_description.to_s, length: 90).presence || "No job description yet" %></span>
+            <span class="t-desc"><%= truncate(training.job_description.to_s, length: 90).presence || t("trainings.index.no_description") %></span>
             <span class="t-meta">
-              <span><%= pluralize(stat[:practices], "practice") %></span>
+              <span><%= t("trainings.practice_count", count: stat[:practices]) %></span>
               <% if stat[:last] %>
-                <span>Last: <%= time_ago_in_words(stat[:last]) %> ago</span>
+                <span><%= t("trainings.index.last", time: l(stat[:last], format: :short)) %></span>
               <% end %>
               <% if stat[:average] %>
                 <span class="score-chip tone-<%= score_tone(stat[:average]) %>"><%= format_score(stat[:average]) %>/10</span>
@@ -74,15 +88,15 @@
       <% end %>
     </div>
 
-    <p class="no-results" data-filter-target="empty" hidden>No training matches. Try another word or filter.</p>
+    <p class="no-results" data-filter-target="empty" hidden><%= t("trainings.index.no_results_combined") %></p>
   <% else %>
     <div class="empty-state">
       <%= render "shared/tile_art", kind: "career", css: "empty-art" %>
-      <h2>Start with your first training</h2>
-      <p>Choose what you want to practice. You can add the job and its description in the next step.</p>
+      <h2><%= t("trainings.index.empty_title") %></h2>
+      <p><%= t("trainings.index.empty_text") %></p>
       <div class="empty-actions">
-        <%= link_to "Job interview", new_training_path(challenge_type: "interview"), class: "btn btn-primary btn-lg" %>
-        <%= link_to "Salary negotiation", new_training_path(challenge_type: "negotiation"), class: "btn btn-accent btn-lg" %>
+        <%= link_to t("trainings.challenge_types.interview.label"), new_training_path(challenge_type: "interview"), class: "btn btn-primary btn-lg" %>
+        <%= link_to t("trainings.challenge_types.negotiation.label"), new_training_path(challenge_type: "negotiation"), class: "btn btn-accent btn-lg" %>
       </div>
     </div>
   <% end %>

@@ -5,9 +5,26 @@
   top: 0;
   z-index: 1030;
 
+  // Match the training page's centered width and 1rem gutters.
+  > .container-fluid {
+    max-width: 70rem;
+  }
+
   .navbar-brand {
     font-size: 1.4rem;
-    margin-right: 2rem;
+  }
+
+  .navbar-nav {
+    column-gap: clamp(0rem, calc(2.5vw - 1.2rem), .5rem);
+  }
+
+  .navbar-collapse {
+    min-width: 0;
+    column-gap: .5rem;
+  }
+
+  @media (min-width: 768px) {
+    --bs-navbar-nav-link-padding-x: clamp(.25rem, calc(1.25vw - .35rem), .5rem);
   }
 
   .nav-link {

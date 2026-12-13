@@ -1,9 +1,9 @@
 <% content_for :title, "New training | InTrainView" %>
 
 <section class="page page-narrow">
-  <a href="<%= trainings_path %>" class="back-link"><span aria-hidden="true">&#8592;</span> My trainings</a>
-  <h1 class="page-title">New training</h1>
-  <p class="page-lead">Tell the coach what you are preparing for.</p>
+  <a href="<%= trainings_path %>" class="back-link"><span aria-hidden="true">&#8592;</span> <%= t("nav.trainings") %></a>
+  <h1 class="page-title"><%= t("trainings.new.title") %></h1>
+  <p class="page-lead"><%= t("trainings.new.lead") %></p>
 
-  <%= render "form", training: @training, submit_label: "Start training", cancel_path: trainings_path %>
+  <%= render "form", training: @training, submit_label: t("trainings.new.submit"), cancel_path: trainings_path %>
 </section>

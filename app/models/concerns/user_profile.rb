@@ -64,14 +64,14 @@ module UserProfile
   def birthday_is_realistic
     return if birthday.blank?
 
-    errors.add(:birthday, "must be in the past") if birthday >= Date.current
-    errors.add(:birthday, "is not realistic") if birthday < Date.new(1900, 1, 1)
+    errors.add(:birthday, :past) if birthday >= Date.current
+    errors.add(:birthday, :realistic) if birthday < Date.new(1900, 1, 1)
   end
 
   def avatar_is_a_small_image
     return unless avatar.attached?
 
-    errors.add(:avatar, "must be a JPG, PNG, WebP or GIF image") unless AVATAR_TYPES.include?(avatar.blob.content_type)
-    errors.add(:avatar, "must be smaller than 5 MB") if avatar.blob.byte_size > MAX_AVATAR_SIZE
+    errors.add(:avatar, :image_type) unless AVATAR_TYPES.include?(avatar.blob.content_type)
+    errors.add(:avatar, :file_size) if avatar.blob.byte_size > MAX_AVATAR_SIZE
   end
 end

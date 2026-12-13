@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Profile photo: pick a file, preview it right away, or remove it.
 export default class extends Controller {
+  static values = { typeError: String, sizeError: String }
   static targets = ["input", "image", "initial", "flag", "removeButton", "error"]
   static MAX_SIZE = 5 * 1024 * 1024
   static TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"]
@@ -15,10 +16,10 @@ export default class extends Controller {
     if (!file) return
 
     if (!this.constructor.TYPES.includes(file.type)) {
-      return this.fail("Use a JPG, PNG, WebP or GIF image.")
+      return this.fail(this.typeErrorValue)
     }
     if (file.size > this.constructor.MAX_SIZE) {
-      return this.fail("The image must be smaller than 5 MB.")
+      return this.fail(this.sizeErrorValue)
     }
 
     this.errorTarget.hidden = true

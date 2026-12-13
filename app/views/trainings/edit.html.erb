@@ -2,8 +2,8 @@
 
 <section class="page page-narrow">
   <a href="<%= training_path(@training) %>" class="back-link"><span aria-hidden="true">&#8592;</span> <%= @training.target_job %></a>
-  <h1 class="page-title">Edit training</h1>
-  <p class="page-lead">Changes apply to your next practice.</p>
+  <h1 class="page-title"><%= t("trainings.edit.title") %></h1>
+  <p class="page-lead"><%= t("trainings.edit.lead") %></p>
 
-  <%= render "form", training: @training, submit_label: "Save changes", cancel_path: training_path(@training) %>
+  <%= render "form", training: @training, submit_label: t("trainings.edit.submit"), cancel_path: training_path(@training) %>
 </section>

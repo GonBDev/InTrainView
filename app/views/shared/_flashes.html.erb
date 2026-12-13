@@ -4,7 +4,7 @@
     <div class="toast-flash toast-<%= tone %>" role="<%= tone == 'warning' ? 'alert' : 'status' %>" data-controller="toast">
       <span class="toast-dot" aria-hidden="true"></span>
       <span class="toast-text"><%= flash[type] %></span>
-      <button type="button" class="toast-close" aria-label="Close" data-action="toast#close">&times;</button>
+      <button type="button" class="toast-close" aria-label="<%= t('common.close') %>" data-action="toast#close">&times;</button>
     </div>
   <% end %>
 <% end %>

@@ -30,7 +30,7 @@ class RepliesController < ApplicationController
       format.turbo_stream { render :failed, status: :service_unavailable }
       format.html do
         redirect_to chat_path(@chat),
-                    alert: "The coach could not answer. Try again in a moment.",
+                    alert: t("flash.coach_failed"),
                     status: :see_other
       end
     end

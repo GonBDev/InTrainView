@@ -9,7 +9,7 @@ class ProfilesController < ApplicationController
 
     if @user.update(profile_params)
       @user.avatar.purge if remove_photo
-      redirect_to profile_path, notice: "Profile saved.", status: :see_other
+      redirect_to profile_path, notice: t("flash.profile_saved"), status: :see_other
     else
       render :show, status: :unprocessable_entity
     end
@@ -18,6 +18,7 @@ class ProfilesController < ApplicationController
   private
 
   def profile_params
-    params.require(:user).permit(:country, :birthday, :industry, :job_title, :experience, :skills, :bio, :avatar)
+    params.require(:user).permit(:country, :birthday, :industry, :job_title, :experience, :skills, :bio, :avatar,
+                                 :app_locale, :practice_locale)
   end
 end

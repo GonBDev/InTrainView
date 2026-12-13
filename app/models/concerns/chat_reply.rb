@@ -17,7 +17,7 @@ module ChatReply
     last = history.pop
 
     llm = RubyLLM.chat(model: "gpt-4.1")
-    llm.with_instructions(Message.system_prompt(training))
+    llm.with_instructions(Message.system_prompt(self))
     history.each { |message| llm.add_message(role: message.role, content: message.content) }
     response = llm.ask(last.content)
 

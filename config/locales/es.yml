@@ -1,0 +1,116 @@
+es:
+  language_name: Español
+  flash: { profile_saved: "Perfil guardado.", training_created: "Entrenamiento creado.", training_updated: "Entrenamiento actualizado.", training_deleted: "Entrenamiento eliminado.", practice_deleted: "Práctica eliminada.", practice_completed: "Práctica completada.", answer_before_finishing: Responde al menos una pregunta antes de finalizar., practice_already_complete: Esta práctica ya está completada., time_up_feedback: Se acabó el tiempo. Finaliza para ver tus comentarios., practice_paused: La práctica está en pausa. Reanúdala para continuar., coach_failed: El coach no pudo responder. Inténtalo de nuevo en un momento. }
+  nav: { main: Principal, home: Inicio, quick_start: Inicio rápido, trainings: Mis entrenamientos, profile: Perfil, account: Configuración de cuenta, logout: Cerrar sesión, login: Iniciar sesión, signup: Crear una cuenta, language: Idioma de la interfaz, toggle: Abrir navegación, account_menu: Menú de cuenta }
+  common: { cancel: Cancelar, delete: Eliminar, edit: Editar, save: Guardar cambios, close: Cerrar, open: Abrir, continue: Continuar, not_available: n/d, yes_continue: "Sí, continuar", skip_content: Ir al contenido principal }
+  date: { formats: { short: "%d/%m/%Y" } }
+  time: { formats: { short: "%d/%m/%Y a las %H:%M" } }
+  trainings:
+    challenge_types:
+      interview: { label: Entrevista de trabajo, description: Responde las preguntas que haría un reclutador. }
+      negotiation: { label: Negociación salarial, description: Defiende tu propuesta ante un responsable de contratación. }
+    form: { mode: Modalidad de práctica, target_job: Puesto objetivo, target_placeholder: Director de marketing, description: Descripción del puesto, description_placeholder: Pega la oferta o describe el puesto en unas líneas., description_hint: El coach la usa para adaptar sus preguntas. Opcional., characters: caracteres, practice_language: Idioma de práctica, language_hint_new: "Las preguntas, la conversación por voz y los comentarios usarán este idioma.", language_hint_edit: "El cambio afecta a las prácticas nuevas; las anteriores conservan su idioma.", examples: Ejemplos }
+    new: { title: Nuevo entrenamiento, lead: Cuéntale al coach para qué te preparas., submit: Crear entrenamiento }
+    edit: { title: Editar entrenamiento, lead: Los cambios se aplican a tu próxima práctica., submit: Guardar cambios }
+    index: { title: Mis entrenamientos, lead: "Abre un entrenamiento para practicar de nuevo o crea uno.", new: Nuevo entrenamiento, filter_label: Filtrar por modalidad, language_filter: Filtrar por idioma de práctica, all_languages: Todos los idiomas, all: Todos, interviews: Entrevistas, negotiations: Negociaciones, search: Buscar un puesto, search_label: Buscar un entrenamiento, no_description: Aún no hay descripción, last: "Última: %{time}", no_results: Ningún entrenamiento coincide. Prueba otra palabra o filtro., no_results_combined: "Ningún entrenamiento coincide con el modo, idioma y búsqueda seleccionados.", empty_title: Empieza con tu primer entrenamiento, empty_text: Elige qué quieres practicar. Podrás añadir el puesto y su descripción en el siguiente paso. }
+    language_badge: "Idioma de práctica: %{language}"
+    stats: { trainings: Entrenamientos, practices: Prácticas, average_score: Puntuación media, best: Mejor puntuación, average: Media, answers: Respuestas enviadas }
+    show: { start: Empezar práctica, starting: Iniciando..., delete_confirm: ¿Eliminar este entrenamiento y su historial?, progress: Tu progreso, history: Historial de prácticas, practice_number: "Práctica n.º %{id}", completed: Completada, in_progress: En curso, scores_label: Puntuación de cada criterio, not_scored: sin puntuar, not_graded: Sin evaluar, delete_practice_confirm: ¿Eliminar esta práctica con sus mensajes y comentarios?, no_practice: Aún no hay prácticas. La primera sesión dura unos diez minutos., start_first: Empezar tu primera práctica }
+    practice_count: { one: "%{count} práctica", other: "%{count} prácticas" }
+    message_count: { one: "%{count} mensaje", other: "%{count} mensajes" }
+  profile:
+    language_heading: Preferencias de idioma
+    app_language: Idioma de la aplicación
+    practice_language: Idioma de práctica predeterminado
+    language_hint: Los idiomas de interfaz y práctica son independientes. El predeterminado solo se aplica a entrenamientos nuevos.
+    title: Perfil | InTrainView
+    heading: Tu perfil
+    lead: Todo es opcional. El coach lo usa para adaptar las preguntas a ti.
+    photo: Tu foto
+    change_photo: Cambiar foto
+    change: Cambiar
+    upload: Subir foto
+    remove: Quitar
+    completion: Perfil completado
+    completion_text: Cuanto más compartas, más se parecerá la práctica a tu situación real.
+    about: Sobre ti
+    work: Tu trabajo
+    skills: Habilidades
+    bio_heading: Con tus propias palabras
+    no_changes: Sin cambios todavía
+    save: Guardar perfil
+    avatar_type_error: Usa una imagen JPG, PNG, WebP o GIF.
+    avatar_size_error: La imagen debe ocupar menos de 5 MB.
+    experiences: { no_experience_yet: Sin experiencia, less_than_1_year: Menos de 1 año, 1_to_3_years: 1 a 3 años, 3_to_5_years: 3 a 5 años, 5_to_10_years: 5 a 10 años, more_than_10_years: Más de 10 años }
+    skill_options: { communication: Comunicación, leadership: Liderazgo, teamwork: Trabajo en equipo, negotiation: Negociación, project_management: Gestión de proyectos, data_analysis: Análisis de datos, excel: Excel, public_speaking: Hablar en público, problem_solving: Resolución de problemas, sales: Ventas, marketing: Marketing, ruby_on_rails: Ruby on Rails }
+    industries: { technology: Tecnología, finance_and_banking: Finanzas y banca, healthcare: Salud, education: Educación, marketing_and_advertising: Marketing y publicidad, sales: Ventas, consulting: Consultoría, engineering: Ingeniería, design_and_creative: Diseño y creatividad, legal: Legal, hospitality_and_tourism: Hostelería y turismo, retail_and_luxury: Comercio y lujo, manufacturing: Manufactura, media_and_entertainment: Medios y entretenimiento, public_sector: Sector público, non_profit: Sin ánimo de lucro, real_estate: Inmobiliario, transport_and_logistics: Transporte y logística, energy: Energía, student_or_career_starter: Estudiante o inicio profesional, other: Otro }
+    countries: { peru: Perú, france: Francia, japan: Japón, spain: España, united_states: Estados Unidos, united_kingdom: Reino Unido, germany: Alemania, mexico: México, argentina: Argentina, brazil: Brasil, canada: Canadá }
+    fields: { country: País, country_prompt: Selecciona tu país, birthday: Fecha de nacimiento, industry: Sector, industry_prompt: Selecciona tu sector, job_title: Puesto, experience: Experiencia, skill_input: Escribe una habilidad y pulsa Enter, skill_placeholder: Negociación, suggested_skills: Habilidades sugeridas, bio: "Estudios, experiencia y lo que buscas", bio_placeholder: "Estudié empresariales y trabajé en marketing. Ahora me preparo para puestos de dirección." }
+  chats:
+    restart:
+      label: "Reiniciar modo de voz"
+      hint: "Descarta tu respuesta sin enviar y repite la última respuesta del asistente con estos ajustes."
+      confirm: "¿Descartar tu respuesta sin enviar y reiniciar el modo de voz?"
+      wait: "Espera a que responda el asistente."
+    practice_language: "Idioma de práctica: %{language}"
+    voice_mode: Modo de voz
+    end_turn: Terminar turno
+    change_mode: Cambiar modo
+    pause: Pausar
+    resume: Reanudar
+    finish: Finalizar
+    finish_confirm: ¿Finalizar esta práctica y obtener tus comentarios?
+    evaluating: Evaluando...
+    answer: { one: "%{count} respuesta", other: "%{count} respuestas" }
+    composer: { answer: Tu respuesta, time_up: Se acabó el tiempo, paused: En pausa, waiting: Esperando la respuesta..., type: Escribe tu respuesta, start_recording: Iniciar grabación, stop_recording: Detener grabación, send: Enviar, recording: Tu respuesta grabada, hint: "Enter para enviar. Mayús+Enter para una línea nueva." }
+    status: { speech_unavailable: La reproducción de voz no está disponible., settings_failed: No se pudo iniciar el modo de voz. Se restauró el modo de texto., waiting_assistant: Esperando al asistente…, waiting_opening: Esperando la pregunta inicial…, speaking: El asistente está hablando…, speech_failed: Falló la reproducción. Cambia el modo de voz para reintentar., requesting_microphone: Solicitando el micrófono…, listening_end: Escuchando… Pulsa Terminar turno al acabar., microphone_unavailable: Micrófono no disponible. Comprueba el permiso., transcribing: Transcribiendo tu respuesta…, requesting_access: Solicitando acceso al micrófono…, listening_stop: Escuchando… Pulsa Detener al acabar., record_failed: No se pudo grabar. Comprueba el permiso., preparing: Preparando la reproducción…, review: Revisa tu respuesta y pulsa Enviar., no_speech: No se detectó voz. Graba de nuevo., transcribe_failed: "No se pudo transcribir. %{message}", unsaved: Tienes cambios sin guardar, five_minutes: Quedan 5 minutos, one_minute: Queda 1 minuto, automatic: Automática, matching_voices: Se muestran voces del idioma de práctica., no_matching_voice: No se encontró una voz instalada del idioma. El navegador usará su alternativa por idioma., preview_failed: La prueba de voz falló. Elige otra voz. }
+    voice_settings: { button: Ajustes de voz, voice: Voz, speed: Velocidad, preview: Probar, preview_label: Probar la voz seleccionada, reset: Restablecer automática, preview_text: Esta es una prueba de la voz de práctica seleccionada. }
+    roles: { manager: Responsable, interviewer: Entrevistador, you: Tú }
+    back: Volver al entrenamiento
+    time_left: Tiempo restante
+    paused: { title: Práctica en pausa, text: "El temporizador está parado. Quedan %{time}. La conversación se oculta hasta que reanudes.", resume: Reanudar práctica, resuming: Reanudando... }
+    empty: { title: Inicia la conversación, text: "Escribe tu primera respuesta o elige una sugerencia.", starters: { negotiation: ["Me gustaría hablar de mi salario.", "He recibido una oferta y quiero comentarla."], interview: ["Hola, gracias por recibirme.", "Permíteme presentarme brevemente."] } }
+    reply_failed: "El %{role} no pudo responder. Tu mensaje está guardado."
+    try_again: Reintentar
+    trying: Reintentando...
+    get_reply: Obtener respuesta
+  grades:
+    criteria: { industry_knowledge: Conocimiento del sector, clarity: Claridad, tone: Tono, adaptability: Adaptabilidad, evidence_examples: Evidencias y ejemplos, request_clarity: Claridad de la petición, assertiveness: Asertividad, justification: Justificación, handling_objections: Manejo de objeciones, win_win_orientation: Orientación ganar-ganar }
+    verdicts: { unscored: Aún no hay respuestas suficientes para puntuar, strong: Respuestas sólidas en general, good: "Una buena base, con algunos aspectos por mejorar", practice: "Sigue practicando; los consejos te ayudarán" }
+    complete: Práctica completada
+    not_generated: Tus comentarios aún no se han generado.
+    time_used: "Usaste %{used} de %{total}."
+    practice_again: Practicar de nuevo
+    out_of_ten: de 10
+    not_enough_evidence: No hay suficientes pruebas
+    generate: Generar comentarios
+  home:
+    title: InTrainView | Práctica de entrevistas y negociación
+    hero: { title: Practica la entrevista antes de la real., lead: "Ensaya entrevistas y negociaciones salariales con una IA que interpreta a la otra parte. Después, consulta tu puntuación y cómo mejorar.", interview: Practicar entrevista, negotiation: Practicar negociación }
+    demo: { label: Ejemplo de una práctica, name: "Entrevista simulada: desarrollador Rails", live: En directo, question_one: Háblame de un proyecto del que te sientas orgulloso., answer: Creé una aplicación de reservas con un equipo de cuatro y dirigí el flujo de pagos., question_two: ¿Cuál fue la decisión más difícil?, scores: Tus puntuaciones, oral_skills: Comunicación oral, tip: "Para la próxima: relaciona tus respuestas con las necesidades de la empresa." }
+    modes: { title: Elige tu situación, previous: Anterior, next: Siguiente, interview: Responde las preguntas de un reclutador, negotiation: Negocia una oferta, raise_label: Pedir un aumento, raise: Habla con tu responsable, career_label: Nueva carrera, career: Entrevista en un sector nuevo }
+    steps: { title: Cómo funciona, profile_title: Háblanos de ti, profile_text: "Responde unas preguntas sobre tu experiencia. Puedes omitirlo, pero así la práctica se adaptará mejor.", practice_title: Practica con la IA, practice_text: "Elige entrevista o negociación. La IA interpreta a la otra parte y responde a cada intervención.", feedback_title: Recibe puntuaciones y consejos, feedback_text: "Consulta la puntuación de cada habilidad, consejos y un resumen de lo que debes mejorar." }
+    cta: Empieza tu primera práctica.
+  auth:
+    login: { title: Iniciar sesión | InTrainView, heading: Te damos la bienvenida, lead: Inicia sesión para continuar practicando., new_here: ¿Primera vez aquí? }
+    signup: { title: Crear una cuenta | InTrainView, heading: Crea tu cuenta, lead: Empieza a practicar entrevistas y negociaciones salariales., submit: Crear mi cuenta, existing: ¿Ya tienes una cuenta? }
+    account: { title: Configuración de cuenta | InTrainView, lead: Cambia tu correo o contraseña., waiting: "Esperando confirmación de: %{email}", password_hint: Déjalo vacío para conservar tu contraseña, current_hint: La necesitamos para confirmar los cambios, delete_title: Eliminar mi cuenta, delete_text: Esto elimina tu cuenta y todos tus entrenamientos. No se puede deshacer., delete_button: Eliminar mi cuenta, delete_confirm: ¿Eliminar tu cuenta definitivamente?, back: Volver a mis entrenamientos }
+    password: { forgot: ¿Olvidaste tu contraseña?, send: Enviarme instrucciones para restablecerla, change: Cambiar contraseña, new: Nueva contraseña, confirm: Confirmar la nueva contraseña, submit: Cambiar mi contraseña }
+    confirmation: { heading: Reenviar instrucciones de confirmación, submit: Reenviar instrucciones, missing: ¿No recibiste las instrucciones de confirmación? }
+    unlock: { heading: Reenviar instrucciones de desbloqueo, submit: Reenviar instrucciones, missing: ¿No recibiste las instrucciones de desbloqueo? }
+    minimum_password: { one: Mínimo 1 carácter, other: "Mínimo %{count} caracteres" }
+    provider: "Iniciar sesión con %{provider}"
+  transcriptions: { complete: Esta práctica está completada., missing: Añade una grabación., failed: No se pudo transcribir. Inténtalo de nuevo. }
+  mailers: { hello: "¡Hola, %{email}!", welcome: "¡Te damos la bienvenida, %{email}!", confirmation: { text: "Confirma el correo de tu cuenta con este enlace:", link: Confirmar mi cuenta }, reset: { text: Alguien solicitó cambiar tu contraseña. Usa el siguiente enlace., link: Cambiar mi contraseña, ignore: "Si no lo solicitaste, ignora este mensaje.", notice: Tu contraseña no cambiará hasta que uses el enlace y crees una nueva. }, password_changed: Tu contraseña se ha cambiado., unlock: { text: Tu cuenta se bloqueó tras demasiados intentos fallidos., instruction: "Usa el enlace para desbloquearla:", link: Desbloquear mi cuenta }, email: { changing: "Tu correo se cambiará a %{email}.", changed: "Tu correo se cambió a %{email}." } }
+  errors:
+    messages: { past: debe estar en el pasado, realistic: no es realista, image_type: debe ser una imagen JPG, PNG, WebP o GIF, file_size: debe ocupar menos de 5 MB, blank: no puede estar vacío, invalid: no es válido, taken: ya está registrado, confirmation: no coincide, too_short: "es demasiado corto (mínimo %{count} caracteres)", inclusion: no está incluido en la lista, not_saved: { one: "Un error impidió guardar este recurso:", other: "%{count} errores impidieron guardar este recurso:" } }
+  activerecord:
+    attributes:
+      user: { email: Correo electrónico, password: Contraseña, password_confirmation: Confirmar contraseña, current_password: Contraseña actual, remember_me: Recordarme, country: País, birthday: Fecha de nacimiento, industry: Sector, job_title: Puesto, experience: Experiencia, skills: Habilidades, bio: Sobre ti, app_locale: Idioma de la aplicación, practice_locale: Idioma de práctica predeterminado }
+      training: { challenge_type: Modalidad, target_job: Puesto objetivo, job_description: Descripción del puesto, practice_locale: Idioma de práctica }
+      message: { content: Respuesta }
+  devise:
+    failure: { unauthenticated: Debes iniciar sesión o crear una cuenta para continuar., invalid: Correo o contraseña no válidos., already_authenticated: Ya has iniciado sesión., timeout: Tu sesión ha caducado. Vuelve a iniciar sesión. }
+    sessions: { signed_in: Sesión iniciada correctamente., signed_out: Sesión cerrada correctamente., already_signed_out: Sesión cerrada correctamente. }
+    registrations: { signed_up: ¡Bienvenido! Tu cuenta se ha creado correctamente., updated: Tu cuenta se ha actualizado correctamente., destroyed: Tu cuenta se ha eliminado correctamente. }
+    passwords: { send_instructions: Recibirás instrucciones para restablecer tu contraseña en unos minutos., updated: Tu contraseña se ha cambiado correctamente. }

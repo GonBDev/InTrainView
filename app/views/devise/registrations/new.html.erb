@@ -1,23 +1,23 @@
-<% content_for :title, "Create an account | InTrainView" %>
+<% content_for :title, t("auth.signup.title") %>
 
 <section class="auth">
   <div class="auth-card">
     <%= render "shared/logo", on: :light, css: "auth-logo" %>
-    <h1 class="auth-title">Create your account</h1>
-    <p class="auth-lead">Start practicing interviews and salary negotiations.</p>
+    <h1 class="auth-title"><%= t("auth.signup.heading") %></h1>
+    <p class="auth-lead"><%= t("auth.signup.lead") %></p>
 
     <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
       <%= f.error_notification %>
 
       <%= f.input :email, required: true, autofocus: true, input_html: { autocomplete: "email" } %>
       <%= f.input :password, required: true,
-          hint: ("At least #{@minimum_password_length} characters" if @minimum_password_length),
+          hint: (t("auth.minimum_password", count: @minimum_password_length) if @minimum_password_length),
           input_html: { autocomplete: "new-password" } %>
       <%= f.input :password_confirmation, required: true, input_html: { autocomplete: "new-password" } %>
 
-      <%= f.button :submit, "Create my account", class: "btn btn-accent btn-lg w-100 mt-2" %>
+      <%= f.button :submit, t("auth.signup.submit"), class: "btn btn-accent btn-lg w-100 mt-2" %>
     <% end %>
 
-    <p class="auth-switch">Already have an account? <%= link_to "Log in", new_session_path(resource_name) %></p>
+    <p class="auth-switch"><%= t("auth.signup.existing") %> <%= link_to t("nav.login"), new_session_path(resource_name) %></p>
   </div>
 </section>
